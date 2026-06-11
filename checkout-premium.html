@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | AIMORA</title>
+    <link rel="icon" type="image/png" href="https://i.ibb.co/wNFrWb68/Design-sem-nome-3.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-primary: #FF0F7B;
+            --pink-secondary: #FF4DA6;
+            --black: #0F0F0F;
+            --background: #0a0a0f;
+            --white: #FFFFFF;
+            --border: rgba(255, 255, 255, 0.08);
+            --panel: rgba(255, 255, 255, 0.035);
+            --panel-strong: rgba(255, 255, 255, 0.05);
+            --text-soft: rgb(226, 232, 240);
+            --text-muted: rgb(148, 163, 184);
+            --success: #6EE7B7;
+            --warning: #FACC15;
+            --danger: #FB7185;
+            --shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Inter", Arial, sans-serif;
+            color: var(--white);
+            background:
+                radial-gradient(circle at top center, rgba(255, 15, 123, 0.06), transparent 30%),
+                linear-gradient(180deg, #09090c 0%, #050507 100%);
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: transparent;
+            opacity: 0;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        .page-shell {
+            position: relative;
+            z-index: 1;
+            width: min(1200px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 20px 0 40px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-logo {
+            width: 52px;
+            height: 52px;
+            border-radius: 18px;
+            object-fit: cover;
+            box-shadow: none;
+            border: 1px solid var(--border);
+        }
+
+        .brand-copy small {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--text-muted);
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            font-size: 10px;
+        }
+
+        .brand-copy strong {
+            display: block;
+            font-family: "Space Grotesk", Arial, sans-serif;
+            font-size: 24px;
+            letter-spacing: 0.08em;
+        }
+
+        .security-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            border-radius: 999px;
+            background: var(--panel-strong);
+            border: 1px solid var(--border);
+            color: var(--white);
+            box-shadow: none;
+            backdrop-filter: none;
+        }
+
+        .security-pill svg {
+            width: 18px;
+            height: 18px;
+            color: var(--success);
+            flex-shrink: 0;
+        }
+
+        .security-pill span {
+            display: block;
+            font-size: 12px;
+            color: var(--text-soft);
+        }
+
+        .security-pill strong {
+            display: block;
+            margin-top: 2px;
+            font-size: 13px;
+            color: var(--white);
+        }
+
+        .checkout-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 26px;
+            border: 1px solid var(--border);
+            background: linear-gradient(180deg, rgba(10, 10, 14, 0.97), rgba(5, 5, 7, 0.98));
+            box-shadow: var(--shadow);
+            backdrop-filter: none;
+        }
+
+        .checkout-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at top right, rgba(255, 15, 123, 0.05), transparent 26%),
+                linear-gradient(135deg, rgba(255, 255, 255, 0.015), transparent 34%);
+        }
+
+        .checkout-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+        }
+
+        .left-panel,
+        .right-panel {
+            padding: 26px;
+        }
+
+        .left-panel {
+            border-right: 1px solid var(--border);
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            color: rgba(255, 255, 255, 0.92);
+            background: var(--panel-strong);
+            border: 1px solid var(--border);
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .left-panel h1 {
+            margin: 18px 0 12px;
+            font-family: "Space Grotesk", Arial, sans-serif;
+            font-size: clamp(28px, 5vw, 40px);
+            line-height: 1.02;
+            letter-spacing: -0.04em;
+        }
+
+        .subcopy {
+            margin: 0 0 24px;
+            color: var(--text-soft);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .hero-price {
+            display: flex;
+            align-items: flex-end;
+            gap: 14px;
+            margin-bottom: 26px;
+        }
+
+        .hero-price strong {
+            font-family: "Space Grotesk", Arial, sans-serif;
+            font-size: clamp(38px, 5vw, 64px);
+            line-height: 0.92;
+            letter-spacing: -0.06em;
+            text-shadow: none;
+        }
+
+        .hero-price span {
+            color: var(--text-soft);
+            font-size: 14px;
+            line-height: 1.6;
+            max-width: 180px;
+        }
+
+        .section-title {
+            margin: 0 0 14px;
+            color: var(--white);
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .plan-grid {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .plan-option input {
+            display: none;
+        }
+
+        .plan-card {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 18px;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            background: var(--panel);
+            transition: transform 0.24s ease, border-color 0.24s ease, background 0.24s ease, box-shadow 0.24s ease;
+            cursor: pointer;
+        }
+
+        .plan-card::after {
+            content: "";
+            position: absolute;
+            inset: auto -30px -30px auto;
+            width: 72px;
+            height: 72px;
+            border-radius: 999px;
+            background: radial-gradient(circle, rgba(255, 15, 123, 0.12), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.24s ease;
+        }
+
+        .plan-option:hover .plan-card,
+        .plan-option input:checked + .plan-card {
+            transform: translateY(-2px);
+            border-color: rgba(255, 15, 123, 0.28);
+            background: rgba(255, 15, 123, 0.10);
+            box-shadow: none;
+        }
+
+        .plan-option:hover .plan-card::after,
+        .plan-option input:checked + .plan-card::after {
+            opacity: 1;
+        }
+
+        .plan-main {
+            min-width: 0;
+        }
+
+        .plan-main strong {
+            display: block;
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
+        .plan-main span {
+            display: block;
+            font-size: 13px;
+            color: var(--text-soft);
+        }
+
+        .plan-side {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .plan-side strong {
+            display: block;
+            font-family: "Space Grotesk", Arial, sans-serif;
+            font-size: 22px;
+            color: var(--white);
+        }
+
+        .plan-side span {
+            display: block;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .benefit-card {
+            position: relative;
+            padding: 16px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: var(--panel);
+            transition: transform 0.24s ease, border-color 0.24s ease, background 0.24s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 15, 123, 0.24);
+            background: rgba(15, 23, 42, 0.55);
+        }
+
+        .benefit-icon {
+            width: 46px;
+            height: 46px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+            border-radius: 16px;
+            background: rgba(255, 15, 123, 0.10);
+            border: 1px solid rgba(255, 15, 123, 0.20);
+            box-shadow: none;
+        }
+
+        .benefit-icon svg {
+            width: 22px;
+            height: 22px;
+            color: var(--white);
+        }
+
+        .benefit-card strong {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 15px;
+        }
+
+        .benefit-card p {
+            margin: 0;
+            font-size: 13px;
+            color: var(--text-soft);
+            line-height: 1.6;
+        }
+
+        .support-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 18px 20px;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            background: var(--panel);
+        }
+
+        .support-copy small {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--text-muted);
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            font-size: 10px;
+        }
+
+        .support-copy strong {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 18px;
+        }
+
+        .support-copy p {
+            margin: 0;
+            color: var(--text-soft);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .support-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+            padding: 14px 18px;
+            border-radius: 18px;
+            color: var(--white);
+            background: var(--pink-primary);
+            border: 1px solid rgba(255, 15, 123, 0.24);
+            box-shadow: none;
+            transition: transform 0.24s ease, box-shadow 0.24s ease;
+        }
+
+        .support-button:hover {
+            transform: translateY(-2px);
+            box-shadow: none;
+        }
+
+        .support-button svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .right-panel > * {
+            min-width: 0;
+        }
+
+        .top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .top-row > div {
+            min-width: 0;
+        }
+
+        .top-row h2 {
+            margin: 0 0 8px;
+            font-size: 26px;
+            letter-spacing: -0.04em;
+        }
+
+        .top-row p {
+            margin: 0;
+            color: var(--text-soft);
+            font-size: 14px;
+            line-height: 1.7;
+            max-width: 420px;
+        }
+
+        .status-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            padding: 11px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.05);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .status-chip::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: currentColor;
+            box-shadow: 0 0 12px currentColor;
+        }
+
+        .status-chip.idle {
+            color: var(--text-soft);
+        }
+
+        .status-chip.pending {
+            color: var(--warning);
+        }
+
+        .status-chip.success {
+            color: var(--success);
+        }
+
+        .status-chip.error {
+            color: var(--danger);
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            align-items: stretch;
+        }
+
+        .summary-card,
+        .countdown-card,
+        .timeline-card,
+        .qr-card,
+        .pix-card,
+        .message-card,
+        .form-card {
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            background: var(--panel);
+            box-shadow: none;
+        }
+
+        .summary-card {
+            padding: 16px 18px;
+            min-height: 92px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .summary-card.span-2 {
+            grid-column: 1 / -1;
+        }
+
+        .summary-card span {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .summary-card strong {
+            display: block;
+            font-size: 17px;
+            line-height: 1.4;
+        }
+
+        .summary-card.total strong {
+            font-family: "Space Grotesk", Arial, sans-serif;
+            color: var(--white);
+            font-size: 28px;
+            letter-spacing: -0.04em;
+        }
+
+        .form-card {
+            padding: 18px;
+            display: grid;
+            gap: 8px;
+        }
+
+        .form-card label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 12px;
+            color: var(--text-soft);
+            font-weight: 600;
+        }
+
+        .input {
+            width: 100%;
+            padding: 15px 16px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--white);
+            outline: none;
+            transition: border-color 0.24s ease, box-shadow 0.24s ease, background 0.24s ease;
+        }
+
+        .input::placeholder {
+            color: rgba(255, 255, 255, 0.42);
+        }
+
+        .input:focus {
+            border-color: rgba(255, 15, 123, 0.34);
+            box-shadow: 0 0 0 4px rgba(255, 15, 123, 0.10);
+            background: rgba(255, 255, 255, 0.045);
+        }
+
+        .countdown-card {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 18px;
+            padding: 18px 20px;
+        }
+
+        .countdown-copy span {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .countdown-copy strong {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 18px;
+        }
+
+        .countdown-copy p {
+            margin: 0;
+            color: var(--text-soft);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .countdown-clock {
+            min-width: 138px;
+            padding: 16px 18px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.03);
+            box-shadow: none;
+        }
+
+        .countdown-clock strong {
+            display: block;
+            font-family: "Space Grotesk", Arial, sans-serif;
+            font-size: 34px;
+            letter-spacing: -0.06em;
+            margin-bottom: 4px;
+        }
+
+        .countdown-clock span {
+            display: block;
+            font-size: 10px;
+            color: var(--text-soft);
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        .timeline-card {
+            padding: 20px;
+        }
+
+        .timeline-card h3 {
+            margin: 0 0 14px;
+            font-size: 14px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .timeline {
+            display: grid;
+            gap: 14px;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 14px 15px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            transition: border-color 0.24s ease, transform 0.24s ease, background 0.24s ease;
+        }
+
+        .timeline-item.active,
+        .timeline-item.done {
+            transform: translateY(-1px);
+            border-color: rgba(255, 15, 123, 0.18);
+        }
+
+        .timeline-item.done {
+            background: rgba(110, 231, 183, 0.08);
+            border-color: rgba(110, 231, 183, 0.18);
+        }
+
+        .timeline-main {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .timeline-dot {
+            width: 36px;
+            height: 36px;
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            box-shadow: none;
+        }
+
+        .timeline-item.done .timeline-dot {
+            background: linear-gradient(145deg, rgba(110, 231, 183, 0.26), rgba(110, 231, 183, 0.10));
+        }
+
+        .timeline-item.active .timeline-dot {
+            background: linear-gradient(145deg, rgba(255, 15, 123, 0.26), rgba(255, 77, 166, 0.10));
+        }
+
+        .timeline-text strong {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 15px;
+        }
+
+        .timeline-text span {
+            display: block;
+            font-size: 12px;
+            color: var(--text-soft);
+        }
+
+        .timeline-state {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            padding-top: 6px;
+            text-align: right;
+        }
+
+        .timeline-item.done .timeline-state {
+            color: var(--success);
+        }
+
+        .timeline-item.active .timeline-state {
+            color: var(--pink-secondary);
+        }
+
+        .payment-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+            gap: 16px;
+            align-items: stretch;
+        }
+
+        .qr-card,
+        .pix-card {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .qr-frame {
+            padding: 14px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            box-shadow: none;
+        }
+
+        .qr-frame img {
+            width: 100%;
+            display: block;
+            border-radius: 18px;
+            background: white;
+        }
+
+        .qr-card h3,
+        .pix-card h3,
+        .message-card h3 {
+            margin: 0 0 10px;
+            font-size: 15px;
+        }
+
+        .qr-card p,
+        .pix-card p,
+        .message-card p {
+            margin: 0;
+            color: var(--text-soft);
+            font-size: 13px;
+            line-height: 1.65;
+        }
+
+        .pix-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .pix-head > div {
+            min-width: 0;
+        }
+
+        .mini-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 12px;
+            border-radius: 999px;
+            background: var(--panel-strong);
+            border: 1px solid var(--border);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--pink-secondary);
+        }
+
+        .mini-chip::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: currentColor;
+            box-shadow: 0 0 10px currentColor;
+        }
+
+        .code-box {
+            margin-bottom: 14px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: rgba(0, 0, 0, 0.32);
+            padding: 12px;
+        }
+
+        .code-box textarea {
+            width: 100%;
+            min-height: 144px;
+            resize: none;
+            border: 0;
+            outline: none;
+            background: transparent;
+            color: var(--white);
+            font-family: "SFMono-Regular", Consolas, monospace;
+            font-size: 12px;
+            line-height: 1.72;
+        }
+
+        .action-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .primary-button,
+        .secondary-button {
+            border: 0;
+            cursor: pointer;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, opacity 0.22s ease, background 0.22s ease;
+        }
+
+        .primary-button:hover,
+        .secondary-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .primary-button:disabled,
+        .secondary-button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .primary-button {
+            width: 100%;
+            padding: 16px 18px;
+            border-radius: 18px;
+            color: var(--white);
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            background: var(--pink-primary);
+            box-shadow: none;
+        }
+
+        .secondary-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex: 1 1 220px;
+            padding: 13px 16px;
+            border-radius: 16px;
+            color: var(--white);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+        }
+
+        .secondary-button svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .message-card {
+            padding: 18px 20px;
+            display: grid;
+            gap: 8px;
+        }
+
+        .message-card p {
+            color: var(--white);
+        }
+
+        .message-card.pending {
+            border-color: rgba(250, 204, 21, 0.18);
+            background: rgba(250, 204, 21, 0.07);
+        }
+
+        .message-card.success {
+            border-color: rgba(110, 231, 183, 0.18);
+            background: rgba(110, 231, 183, 0.08);
+        }
+
+        .message-card.error {
+            border-color: rgba(251, 113, 133, 0.18);
+            background: rgba(251, 113, 133, 0.08);
+        }
+
+        .message-card.hidden,
+        .qr-card.hidden,
+        .pix-card.hidden {
+            display: none;
+        }
+
+        .helper-note {
+            font-size: 12px;
+            color: var(--text-soft);
+        }
+
+        .footer-note {
+            margin-top: 20px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        body.prefilled-mode .plan-selection-block,
+        body.prefilled-mode #generate-button {
+            display: none;
+        }
+
+        body.prefilled-mode .form-card .input[readonly] {
+            opacity: 0.92;
+            cursor: default;
+        }
+
+        @media (max-width: 1080px) {
+            .checkout-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .left-panel {
+                border-right: 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            }
+        }
+
+        @media (max-width: 760px) {
+            .page-shell {
+                width: min(100% - 20px, 1200px);
+                padding-top: 20px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .left-panel,
+            .right-panel {
+                padding: 24px 18px;
+            }
+
+            .benefits-grid,
+            .summary-grid,
+            .payment-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .support-card,
+            .countdown-card,
+            .top-row,
+            .pix-head {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .countdown-card {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-card,
+            .summary-card.span-2 {
+                grid-column: auto;
+                min-height: 0;
+            }
+
+            .timeline-state {
+                text-align: left;
+                padding-top: 0;
+            }
+
+
+            .countdown-clock {
+                min-width: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="header">
+            <a href="index.html" class="brand">
+                <img class="brand-logo" src="https://i.ibb.co/wNFrWb68/Design-sem-nome-3.png" alt="AIMORA">
+                <div class="brand-copy">
+                    <small>Checkout Premium</small>
+                    <strong>AIMORA</strong>
+                </div>
+            </a>
+
+            <div class="security-pill">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.5 12.5l1.7 1.7 3.5-4"></path>
+                </svg>
+                <div>
+                    <span>Ambiente protegido</span>
+                    <strong>Pagamento seguro via Pix</strong>
+                </div>
+            </div>
+        </header>
+
+        <main class="checkout-card">
+            <div class="checkout-grid">
+                <section class="left-panel">
+                    <span class="eyebrow">Checkout Seguro</span>
+                    <h1>Finalize seu pedido com Pix.</h1>
+                    <p class="subcopy">
+                        Pagina simples, organizada e no mesmo padrao visual do site para concluir seu pagamento com rapidez.
+                    </p>
+
+                    <div class="hero-price">
+                        <strong id="hero-price">R$ 60,00</strong>
+                        <span>Licenca digital com acesso rapido e liberacao automatica apos pagamento.</span>
+                    </div>
+
+                    <div class="plan-selection-block">
+                        <h2 class="section-title">Escolha o plano</h2>
+                        <div class="plan-grid" id="plan-grid">
+                            <label class="plan-option">
+                                <input type="radio" name="plan" value="semanal">
+                                <span class="plan-card">
+                                    <span class="plan-main">
+                                        <strong>Plano Semanal</strong>
+                                        <span>7 dias de acesso imediato</span>
+                                    </span>
+                                    <span class="plan-side">
+                                        <strong data-plan-price="semanal">R$ 25</strong>
+                                        <span>7 dias</span>
+                                    </span>
+                                </span>
+                            </label>
+
+                            <label class="plan-option">
+                                <input type="radio" name="plan" value="mensal" checked>
+                                <span class="plan-card">
+                                    <span class="plan-main">
+                                        <strong>Plano Mensal</strong>
+                                        <span>Mais procurado pelos clientes</span>
+                                    </span>
+                                    <span class="plan-side">
+                                        <strong data-plan-price="mensal">R$ 60</strong>
+                                        <span>30 dias</span>
+                                    </span>
+                                </span>
+                            </label>
+
+                            <label class="plan-option">
+                                <input type="radio" name="plan" value="anual">
+                                <span class="plan-card">
+                                    <span class="plan-main">
+                                        <strong>Plano Anual</strong>
+                                        <span>Melhor custo-beneficio</span>
+                                    </span>
+                                    <span class="plan-side">
+                                        <strong data-plan-price="anual">R$ 200</strong>
+                                        <span>365 dias</span>
+                                    </span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <h2 class="section-title">Beneficios inclusos</h2>
+                    <div class="benefits-grid">
+                        <article class="benefit-card">
+                            <span class="benefit-icon">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12l5 5L20 7"></path>
+                                </svg>
+                            </span>
+                            <strong>Acesso imediato</strong>
+                            <p>Liberacao rapida apos a confirmacao do pagamento.</p>
+                        </article>
+
+                        <article class="benefit-card">
+                            <span class="benefit-icon">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <strong>Entrega digital</strong>
+                            <p>Receba os dados do seu acesso de forma simples e organizada.</p>
+                        </article>
+
+                        <article class="benefit-card">
+                            <span class="benefit-icon">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"></path>
+                                </svg>
+                            </span>
+                            <strong>Pagamento seguro</strong>
+                            <p>Checkout protegido com fluxo direto para pagar por Pix.</p>
+                        </article>
+
+                        <article class="benefit-card">
+                            <span class="benefit-icon">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2v-8a2 2 0 012-2h2"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 3H9v6h6V3z"></path>
+                                </svg>
+                            </span>
+                            <strong>Suporte rapido</strong>
+                            <p>Atendimento disponivel para ajudar em qualquer duvida do pedido.</p>
+                        </article>
+                    </div>
+
+                    <div class="support-card">
+                        <div class="support-copy">
+                            <small>Suporte rapido</small>
+                            <strong>Atendimento via WhatsApp</strong>
+                            <p>Se precisar, fale com a equipe para ajuda com acesso ou pagamento.</p>
+                        </div>
+                        <a id="support-whatsapp" class="support-button" href="https://discord.gg/3pS273jKJ3" target="_blank" rel="noreferrer">
+                            <svg fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.52 3.48A11.8 11.8 0 0012.06 0C5.5 0 .18 5.32.18 11.88c0 2.1.55 4.16 1.6 5.98L0 24l6.32-1.66a11.8 11.8 0 005.74 1.46h.01c6.56 0 11.88-5.32 11.88-11.88 0-3.17-1.23-6.16-3.43-8.44zm-8.46 18.3h-.01a9.85 9.85 0 01-5.02-1.37l-.36-.22-3.75.98 1-3.65-.24-.37a9.88 9.88 0 01-1.52-5.27c0-5.45 4.44-9.89 9.91-9.89a9.83 9.83 0 017.01 2.91 9.83 9.83 0 012.9 7c0 5.46-4.44 9.88-9.92 9.88zm5.43-7.43c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.48-.88-.78-1.48-1.75-1.65-2.04-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.48-.5-.67-.5h-.57c-.2 0-.52.08-.8.37-.27.3-1.05 1.02-1.05 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.08 4.49.71.31 1.27.5 1.7.64.72.23 1.38.2 1.9.12.58-.08 1.77-.72 2.02-1.42.25-.69.25-1.29.17-1.42-.08-.13-.27-.2-.57-.35z"></path>
+                            </svg>
+                            Entrar no WhatsApp
+                        </a>
+                    </div>
+                </section>
+
+                <section class="right-panel">
+                    <div class="top-row">
+                        <div>
+                            <h2>Pagamento via Pix</h2>
+                            <p>Confira o valor, escaneie o QR Code ou copie o codigo Pix para pagar.</p>
+                        </div>
+                        <span id="status-chip" class="status-chip idle">Pronto</span>
+                    </div>
+
+                    <div class="summary-grid">
+                        <article class="summary-card">
+                            <span>Produto</span>
+                            <strong id="summary-product">HACK 8 BALL PRO</strong>
+                        </article>
+                        <article class="summary-card">
+                            <span>Plano selecionado</span>
+                            <strong id="summary-plan">Plano Mensal</strong>
+                        </article>
+                        <article class="summary-card">
+                            <span>Plataforma</span>
+                            <strong id="summary-platform">Android</strong>
+                        </article>
+                        <article class="summary-card total">
+                            <span>Valor total</span>
+                            <strong id="summary-total">R$ 60,00</strong>
+                        </article>
+                        <article class="summary-card span-2">
+                            <span>ID da cobranca</span>
+                            <strong id="summary-transaction">Aguardando geracao</strong>
+                        </article>
+                    </div>
+
+                    <div class="form-card">
+                        <label for="checkout-email">E-mail do pedido</label>
+                        <input id="checkout-email" class="input" type="email" placeholder="Digite seu e-mail">
+                    </div>
+
+                    <div class="countdown-card">
+                        <div class="countdown-copy">
+                            <span>Expiracao do pagamento</span>
+                            <strong>Voce tem 30 minutos para concluir o Pix</strong>
+                            <p>Assim que a cobranca for criada, o contador inicia automaticamente.</p>
+                        </div>
+                        <div class="countdown-clock">
+                            <strong id="countdown-display">30:00</strong>
+                            <span id="countdown-label">Aguardando geracao</span>
+                        </div>
+                    </div>
+
+                    <div class="timeline-card">
+                        <h3>Status do pedido</h3>
+                        <div class="timeline">
+                            <div class="timeline-item" id="step-created">
+                                <div class="timeline-main">
+                                    <span class="timeline-dot">✓</span>
+                                    <div class="timeline-text">
+                                        <strong>Pedido Criado</strong>
+                                        <span>Cobranca criada para o seu pedido.</span>
+                                    </div>
+                                </div>
+                                <span class="timeline-state">Aguardando</span>
+                            </div>
+
+                            <div class="timeline-item" id="step-pending">
+                                <div class="timeline-main">
+                                    <span class="timeline-dot">⏳</span>
+                                    <div class="timeline-text">
+                                        <strong>Pagamento Pendente</strong>
+                                        <span>Pix aguardando confirmacao da sua instituicao.</span>
+                                    </div>
+                                </div>
+                                <span class="timeline-state">Pendente</span>
+                            </div>
+
+                            <div class="timeline-item" id="step-confirmed">
+                                <div class="timeline-main">
+                                    <span class="timeline-dot">✓</span>
+                                    <div class="timeline-text">
+                                        <strong>Pagamento Confirmado</strong>
+                                        <span>Liberacao pronta apos a aprovacao do pagamento.</span>
+                                    </div>
+                                </div>
+                                <span class="timeline-state">Aguardando</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="generate-button" class="primary-button" type="button">Gerar Pix</button>
+
+                    <div class="payment-grid">
+                        <article id="qr-card" class="qr-card hidden">
+                            <h3>QR Code Pix</h3>
+                            <p>Escaneie com o app do banco para concluir o pagamento.</p>
+                            <div class="qr-frame" style="margin-top: 16px;">
+                                <img id="pix-qr-image" alt="QR Code Pix" src="">
+                            </div>
+                        </article>
+
+                        <article id="pix-card" class="pix-card hidden">
+                            <div class="pix-head">
+                                <div>
+                                    <h3>Pix copia e cola</h3>
+                                    <p>Se preferir, copie o codigo e cole no app do seu banco.</p>
+                                </div>
+                            <span class="mini-chip">Pix pronto</span>
+                            </div>
+
+                            <div class="code-box">
+                                <textarea id="pix-code" readonly></textarea>
+                            </div>
+
+                            <div class="action-row">
+                                <button id="copy-button" class="secondary-button" type="button">
+                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2"></path>
+                                        <rect x="8" y="8" width="12" height="12" rx="2" ry="2" stroke-width="2"></rect>
+                                    </svg>
+                                    Copiar Codigo PIX
+                                </button>
+
+                                <button id="refresh-button" class="secondary-button" type="button">
+                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h5"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 20v-5h-5"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.64 19A9 9 0 0019 18.36M18.36 5A9 9 0 005 5.64"></path>
+                                    </svg>
+                                    Atualizar Status
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+
+                    <article id="message-card" class="message-card hidden">
+                        <h3 id="message-title">Aguardando acao</h3>
+                        <p id="message-text">Gere o Pix para visualizar o QR Code, o codigo copia e cola e o acompanhamento em tempo real.</p>
+                    </article>
+
+                    <div class="footer-note">
+                        Checkout simples, rapido e integrado ao seu pagamento via Pix.
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        (function () {
+            const searchParams = new URLSearchParams(window.location.search);
+            let productName = searchParams.get('product') || 'HACK 8 BALL PRO';
+            const initialEmail = searchParams.get('email') || '';
+            const initialPlan = searchParams.get('plan') || 'mensal';
+            const initialPlatform = searchParams.get('platform') || 'android';
+            const shouldAutoGenerate = searchParams.get('autostart') === '1';
+            const isPrefilledCheckout = shouldAutoGenerate || searchParams.has('plan') || searchParams.has('product');
+            const SUPPORT_DISCORD_URL = 'https://discord.gg/3pS273jKJ3';
+            const platforms = {
+                android: {
+                    label: 'Android'
+                },
+                ios: {
+                    label: 'iPhone iOS'
+                }
+            };
+            const plans = {
+                semanal: {
+                    label: 'Plano Semanal',
+                    duration: '7 dias'
+                },
+                mensal: {
+                    label: 'Plano Mensal',
+                    duration: '30 dias'
+                },
+                anual: {
+                    label: 'Plano Anual',
+                    duration: '365 dias'
+                }
+            };
+            const pricingTable = {
+                android: {
+                    mensal: 4490,
+                    anual: 9990
+                },
+                ios: {
+                    semanal: 2490,
+                    mensal: 5990,
+                    anual: 19790
+                }
+            };
+
+            const planInputs = Array.from(document.querySelectorAll('input[name="plan"]'));
+            const planOptions = Array.from(document.querySelectorAll('.plan-option'));
+            const planPriceLabels = Array.from(document.querySelectorAll('[data-plan-price]'));
+            const emailInput = document.getElementById('checkout-email');
+            const generateButton = document.getElementById('generate-button');
+            const copyButton = document.getElementById('copy-button');
+            const refreshButton = document.getElementById('refresh-button');
+            const qrCard = document.getElementById('qr-card');
+            const pixCard = document.getElementById('pix-card');
+            const pixQrImage = document.getElementById('pix-qr-image');
+            const pixCode = document.getElementById('pix-code');
+            const statusChip = document.getElementById('status-chip');
+            const heroPrice = document.getElementById('hero-price');
+            const summaryProduct = document.getElementById('summary-product');
+            const summaryPlan = document.getElementById('summary-plan');
+            const summaryPlatform = document.getElementById('summary-platform');
+            const summaryTotal = document.getElementById('summary-total');
+            const summaryTransaction = document.getElementById('summary-transaction');
+            const countdownDisplay = document.getElementById('countdown-display');
+            const countdownLabel = document.getElementById('countdown-label');
+            const messageCard = document.getElementById('message-card');
+            const messageTitle = document.getElementById('message-title');
+            const messageText = document.getElementById('message-text');
+            const supportWhatsapp = document.getElementById('support-whatsapp');
+            const stepCreated = document.getElementById('step-created');
+            const stepPending = document.getElementById('step-pending');
+            const stepConfirmed = document.getElementById('step-confirmed');
+
+            let currentTransactionId = '';
+            let supportUnlocked = false;
+            let countdownDeadline = null;
+            let countdownInterval = null;
+            let statusInterval = null;
+            let selectedPlatform = platforms[initialPlatform] ? initialPlatform : 'android';
+
+            function formatBRL(valueInCents) {
+                return new Intl.NumberFormat('pt-BR', {
+                    style: 'currency',
+                    currency: 'BRL'
+                }).format((Number(valueInCents) || 0) / 100);
+            }
+
+            function getSelectedPlanKey() {
+                return planInputs.find((input) => input.checked)?.value || 'mensal';
+            }
+
+            function getSelectedPlan() {
+                const planKey = getSelectedPlanKey();
+                const basePlan = plans[planKey];
+                const amount = pricingTable[selectedPlatform]?.[planKey] || pricingTable.android.mensal;
+
+                return {
+                    key: planKey,
+                    label: basePlan.label,
+                    duration: basePlan.duration,
+                    amount,
+                    display: formatBRL(amount)
+                };
+            }
+
+            function getSelectedPlatformLabel() {
+                return platforms[selectedPlatform]?.label || 'Android';
+            }
+
+            function updatePlanPriceLabels() {
+                planPriceLabels.forEach(function (label) {
+                    const planKey = label.getAttribute('data-plan-price');
+                    const amount = pricingTable[selectedPlatform]?.[planKey];
+                    if (amount) {
+                        label.textContent = formatBRL(amount).replace(',00', '');
+                    }
+                });
+            }
+
+            function syncPlanAvailability() {
+                const allowedPlans = selectedPlatform === 'ios' ? ['semanal', 'mensal', 'anual'] : ['mensal', 'anual'];
+
+                planOptions.forEach(function (option) {
+                    const input = option.querySelector('input[name="plan"]');
+                    if (!input) {
+                        return;
+                    }
+                    const allowed = allowedPlans.includes(input.value);
+                    option.style.display = allowed ? '' : 'none';
+                });
+
+                if (!allowedPlans.includes(getSelectedPlanKey())) {
+                    const fallbackInput = planInputs.find(function (input) {
+                        return input.value === allowedPlans[0];
+                    });
+                    if (fallbackInput) {
+                        fallbackInput.checked = true;
+                    }
+                }
+            }
+
+            function buildQrCodeUrl(value) {
+                return 'https://api.qrserver.com/v1/create-qr-code/?size=560x560&margin=0&data=' + encodeURIComponent(value);
+            }
+
+            function findPixCode(payload) {
+                if (!payload || typeof payload !== 'object') {
+                    return '';
+                }
+
+                const aliases = [
+                    'pixCode',
+                    'pix_code',
+                    'pixCopyPaste',
+                    'pix_copy_paste',
+                    'copyPaste',
+                    'pixCopiaECola',
+                    'copiaecola',
+                    'emv',
+                    'payload',
+                    'code'
+                ];
+
+                for (const key of aliases) {
+                    if (typeof payload[key] === 'string' && payload[key].trim()) {
+                        return payload[key].trim();
+                    }
+                }
+
+                for (const value of Object.values(payload)) {
+                    if (typeof value === 'string' && value.startsWith('000201')) {
+                        return value.trim();
+                    }
+                    if (value && typeof value === 'object') {
+                        const nested = findPixCode(value);
+                        if (nested) {
+                            return nested;
+                        }
+                    }
+                }
+
+                return '';
+            }
+
+            function normalizeStatus(status) {
+                const normalized = String(status || '').toLowerCase();
+                const statusMap = {
+                    pending: 'pending',
+                    waiting_payment: 'pending',
+                    waiting: 'pending',
+                    processing: 'pending',
+                    paid: 'success',
+                    approved: 'success',
+                    success: 'success',
+                    completed: 'success',
+                    expired: 'error',
+                    canceled: 'error',
+                    cancelled: 'error',
+                    failed: 'error'
+                };
+                return statusMap[normalized] || 'pending';
+            }
+
+            function setStatusChip(label, tone) {
+                statusChip.className = 'status-chip ' + tone;
+                statusChip.textContent = label;
+            }
+
+            function setMessage(title, text, tone) {
+                messageCard.className = 'message-card ' + tone;
+                messageTitle.textContent = title;
+                messageText.textContent = text;
+            }
+
+            function clearStepState(step) {
+                step.classList.remove('active', 'done');
+            }
+
+            function updateTimeline(state) {
+                clearStepState(stepCreated);
+                clearStepState(stepPending);
+                clearStepState(stepConfirmed);
+
+                stepCreated.querySelector('.timeline-state').textContent = 'Aguardando';
+                stepPending.querySelector('.timeline-state').textContent = 'Pendente';
+                stepConfirmed.querySelector('.timeline-state').textContent = 'Aguardando';
+
+                if (state === 'idle') {
+                    return;
+                }
+
+                stepCreated.classList.add('done');
+                stepCreated.querySelector('.timeline-state').textContent = 'Criado';
+
+                if (state === 'pending') {
+                    stepPending.classList.add('active');
+                    stepPending.querySelector('.timeline-state').textContent = 'Aguardando';
+                    return;
+                }
+
+                if (state === 'success') {
+                    stepPending.classList.add('done');
+                    stepPending.querySelector('.timeline-state').textContent = 'Pago';
+                    stepConfirmed.classList.add('done');
+                    stepConfirmed.querySelector('.timeline-state').textContent = 'Confirmado';
+                    return;
+                }
+
+                if (state === 'error') {
+                    stepPending.classList.add('active');
+                    stepPending.querySelector('.timeline-state').textContent = 'Encerrado';
+                }
+            }
+
+            function updateSummary() {
+                syncPlanAvailability();
+                const plan = getSelectedPlan();
+                heroPrice.textContent = plan.display;
+                summaryProduct.textContent = productName;
+                summaryPlan.textContent = plan.label;
+                summaryPlatform.textContent = getSelectedPlatformLabel();
+                summaryTotal.textContent = plan.display;
+                supportWhatsapp.href = SUPPORT_DISCORD_URL;
+                updatePlanPriceLabels();
+            }
+
+            function startCountdown(minutes) {
+                countdownDeadline = Date.now() + minutes * 60 * 1000;
+                countdownLabel.textContent = 'Tempo restante';
+                updateCountdown();
+                clearInterval(countdownInterval);
+                countdownInterval = window.setInterval(updateCountdown, 1000);
+            }
+
+            function stopCountdown(expired) {
+                clearInterval(countdownInterval);
+                countdownInterval = null;
+                if (expired) {
+                    countdownDisplay.textContent = '00:00';
+                    countdownLabel.textContent = 'Pix expirado';
+                }
+            }
+
+            function updateCountdown() {
+                if (!countdownDeadline) {
+                    countdownDisplay.textContent = '30:00';
+                    countdownLabel.textContent = 'Aguardando geracao';
+                    return;
+                }
+
+                const remaining = countdownDeadline - Date.now();
+                if (remaining <= 0) {
+                    stopCountdown(true);
+                    setStatusChip('Expirado', 'error');
+                    setMessage('Pix expirado', 'O tempo da cobranca terminou. Gere um novo Pix para continuar o pagamento.', 'error');
+                    updateTimeline('error');
+                    stopStatusPolling();
+                    return;
+                }
+
+                const minutes = String(Math.floor(remaining / 60000)).padStart(2, '0');
+                const seconds = String(Math.floor((remaining % 60000) / 1000)).padStart(2, '0');
+                countdownDisplay.textContent = minutes + ':' + seconds;
+            }
+
+            function stopStatusPolling() {
+                clearInterval(statusInterval);
+                statusInterval = null;
+            }
+
+            function startStatusPolling() {
+                stopStatusPolling();
+                statusInterval = window.setInterval(function () {
+                    refreshStatus(true);
+                }, 12000);
+            }
+
+            function showPixArea(code) {
+                qrCard.classList.remove('hidden');
+                pixCard.classList.remove('hidden');
+                pixCode.value = code;
+                pixQrImage.src = buildQrCodeUrl(code);
+            }
+
+            async function copyPixCode() {
+                if (!pixCode.value) {
+                    return;
+                }
+                await navigator.clipboard.writeText(pixCode.value);
+                copyButton.textContent = 'Codigo copiado';
+                window.setTimeout(function () {
+                    copyButton.textContent = 'Copiar Codigo PIX';
+                }, 1800);
+            }
+
+            function applyTransactionPayload(payload, silent) {
+                const pix = findPixCode(payload) || pixCode.value;
+                const status = normalizeStatus(payload.status || payload.situation || 'pending');
+                const transactionId = payload.id || payload.transactionId || payload.transaction_id || currentTransactionId || 'Gerado';
+
+                currentTransactionId = transactionId;
+                summaryTransaction.textContent = transactionId;
+
+                if (pix) {
+                    showPixArea(pix);
+                }
+
+                if (status === 'success') {
+                    supportUnlocked = true;
+                    setStatusChip('Confirmado', 'success');
+                    setMessage('Pagamento confirmado', 'O pagamento foi identificado com sucesso. Agora voce pode seguir com a liberacao do acesso.', 'success');
+                    updateTimeline('success');
+                    stopStatusPolling();
+                    stopCountdown(false);
+                    countdownLabel.textContent = 'Pagamento aprovado';
+                    return;
+                }
+
+                if (status === 'error') {
+                    supportUnlocked = false;
+                    setStatusChip('Encerrado', 'error');
+                    setMessage('Cobranca encerrada', 'Nao foi possivel manter esta cobranca ativa. Gere um novo Pix para continuar.', 'error');
+                    updateTimeline('error');
+                    stopStatusPolling();
+                    return;
+                }
+
+                supportUnlocked = false;
+                setStatusChip('Pendente', 'pending');
+                if (!silent) {
+                    setMessage('Pix gerado com sucesso', 'Escaneie o QR Code ou use o codigo copia e cola para concluir o pagamento. O sistema atualiza o status automaticamente.', 'pending');
+                }
+                updateTimeline('pending');
+            }
+
+            async function generatePix() {
+                const plan = getSelectedPlan();
+                const email = emailInput.value.trim();
+
+                generateButton.disabled = true;
+                generateButton.textContent = 'Gerando Pix...';
+                setStatusChip('Processando', 'pending');
+                setMessage('Criando cobranca', 'Estamos preparando o QR Code Pix e os dados do seu pedido.', 'pending');
+
+                try {
+                    const response = await fetch('/api/create-pix', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            amount: plan.amount,
+                            email,
+                            plan: plan.label,
+                            platform: getSelectedPlatformLabel(),
+                            product: productName
+                        })
+                    });
+
+                    const payload = await response.json().catch(function () {
+                        return {};
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(payload.error || 'Nao foi possivel gerar o Pix.');
+                    }
+
+                    startCountdown(30);
+                    applyTransactionPayload(payload, false);
+                    startStatusPolling();
+                } catch (error) {
+                    setStatusChip('Falha', 'error');
+                    setMessage('Erro ao gerar o Pix', error.message || 'Nao foi possivel criar a cobranca no momento.', 'error');
+                } finally {
+                    generateButton.disabled = false;
+                    generateButton.textContent = 'Gerar Pix';
+                }
+            }
+
+            function applyQueryParams() {
+                selectedPlatform = platforms[initialPlatform] ? initialPlatform : 'android';
+                const matchedPlan = plans[initialPlan] ? initialPlan : 'mensal';
+                const planInput = planInputs.find(function (input) {
+                    return input.value === matchedPlan;
+                });
+
+                if (planInput) {
+                    planInput.checked = true;
+                }
+
+                syncPlanAvailability();
+
+                if (initialEmail) {
+                    emailInput.value = initialEmail;
+                    emailInput.readOnly = true;
+                }
+            }
+
+            async function refreshStatus(silent) {
+                if (!currentTransactionId) {
+                    if (!silent) {
+                        setMessage('Nenhum Pix gerado', 'Gere uma cobranca primeiro para acompanhar o status do pagamento.', 'error');
+                    }
+                    return;
+                }
+
+                try {
+                    const response = await fetch('/api/transaction-status?id=' + encodeURIComponent(currentTransactionId));
+                    const payload = await response.json().catch(function () {
+                        return {};
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(payload.error || 'Nao foi possivel consultar o status.');
+                    }
+
+                    applyTransactionPayload(payload, silent);
+                } catch (error) {
+                    if (!silent) {
+                        setMessage('Falha ao atualizar status', error.message || 'Nao foi possivel consultar o status da transacao.', 'error');
+                    }
+                }
+            }
+
+            planInputs.forEach(function (input) {
+                input.addEventListener('change', updateSummary);
+            });
+
+            generateButton.addEventListener('click', generatePix);
+            copyButton.addEventListener('click', function () {
+                copyPixCode().catch(function () {
+                    setMessage('Copie manualmente', 'Nao foi possivel copiar automaticamente. Copie o codigo Pix manualmente.', 'error');
+                });
+            });
+            supportWhatsapp.addEventListener('click', function (event) {
+                if (supportUnlocked) {
+                    return;
+                }
+
+                event.preventDefault();
+                setMessage('Suporte bloqueado', 'O contato de suporte so e liberado para clientes. Para liberar o suporte, voce precisa concluir a compra do produto.', 'error');
+            });
+            refreshButton.addEventListener('click', function () {
+                refreshStatus(false);
+            });
+
+            applyQueryParams();
+            if (isPrefilledCheckout) {
+                document.body.classList.add('prefilled-mode');
+            }
+
+            updateSummary();
+            updateTimeline('idle');
+            setStatusChip('Pronto', 'idle');
+            supportUnlocked = false;
+            setMessage('Checkout pronto', 'Seu pedido esta pronto para gerar o Pix e concluir o pagamento.', 'pending');
+
+            if (shouldAutoGenerate) {
+                window.setTimeout(function () {
+                    generatePix();
+                }, 250);
+            }
+        })();
+    </script>
+</body>
+</html>

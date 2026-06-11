@@ -1,0 +1,1281 @@
+<!--Blazor-Web-Initializers:Ww0KICAiWmltby5XZWIuenZtYjUzajJxZC5saWIubW9kdWxlLmpzIiwNCiAgIl9jb250ZW50L0JsYXpvckpTQ29tcG9uZW50cy9CbGF6b3JKU0NvbXBvbmVudHMuYmNkcXhkZ21wcC5saWIubW9kdWxlLmpzIg0KXQ==--><!--Blazor-Server-Component-State:CfDJ8N6p5Cd9WL1HhME7+raORTDT6PymXf1Lo+2tchdOljEgYXfrRyqTIkZHg4t5WJ5jWkvFS/MVkdyFTypN5g7fdPB8vMlB2F8oOOfjCboFN7iWkMuAMUn1P7ZoAe5GPgY0JM81lNud+rdaTShtkTZNfdHJfE8A5Jsk3JYfziaD9SdvQXT4zVmnKqmj10g47Y2p3GsDdtgYAzmtBgSX0gEtzUwYz3iDwS1hVxrGO1xik227zc4lLH+ldQwILKgy5qwksvfjoSOWceiD/SA2vhHI/UFTtCNa+ELNK6E7tVzhnPX5JRJd0RAfKQQoYU8FwlxQ1e7TT/49wuOCaug40aA9uBZSWcjoCM5tJEGK0Y0CTkONPVsiZNGE9nhwymIirIeqY8r7WFmuj46TWbL6c+BsA3xVrhuAJveLicNb1gouZhx63AsC67XsnEVDy4dF7IqlAhrLkUUmHi9xdoPBDKSwzuwFIYrzNvG3T3fU+WJIUskn9HTRYoiymtPLvqEuk1dviZ9VM1eOuz6Z92zKtmN0mrMAp16I4d7EW7EkALxNnW13kMfZL+BiwjmAswT5m6V0tCb31NJKjVEPdO1INLEn9lSEgVPyAtTXZQ94Fxkya2Kk84YK+C8m93VgDaxlj1rwzuMLkCW3gjKY1AVGCjpltkpbvcmxLSu/UaO2P3zpupZWVbLxQwNbcxQrQedl0nwWAvpD0WT7bb0BY4jqTS0DcIDOyAORTttyWjShKSPnn0ELuYur/gltJmTc7PvltL42MjjFwNEaBqX+z85mC2s2jSX7FkcV1HXPLzVUZFLJ8aJ9vtjjmu1cu28C2KEZ+ub4vg/B4oDpJQ2dhr1LR2SLr09093LrfsfD9fWiEV7ScA28/zHayr6z0rIfUJb2tOQhCsK920lJNz6iM7PYWCHjnPnMT101pW9jKRYrGtlp9FVkfNLKQdeBwe8cL6brTah5ItnPREedqP4D5m68mIZvQRnYfrQEIKlYIdO9Y9x2eGoJ9ZMuMmkhew5zzfhI7dPk/FnB96lLFOdLDZdjM7qcVkC5ej8NiBSuKevhDacnoDE776HbEEIQKcMd8vm8PR6NzS+LyFdqa5CJPtY5I68Au+6lgH1AdWbNKkI/G6eZhCgHADyzKa3Nx2hK1ZaKtNkkUA==--><!--Blazor-WebAssembly-Component-State:eyJLOVRlM0xEYlx1MDAyQjZ4ZkpDLzBSVDBCR0xRT3ZwWGlQNEtJU2dBa096RG5za0E9IjoiSWk0dlgyWnlZVzFsZDI5eWF5OXlaWE52ZFhKalpTMWpiMnhzWldOMGFXOXVMblpoZGpBekxtcHpJZz09IiwiTWljcm9zb2Z0LkFzcE5ldENvcmUuQ29tcG9uZW50cy5JbmZyYXN0cnVjdHVyZS5QZXJzaXN0ZW50U2VydmljZXNSZWdpc3RyeSI6Ilczc2lZWE56WlcxaWJIa2lPaUpOYVdOeWIzTnZablF1UVhOd1RtVjBRMjl5WlM1RGIyMXdiMjVsYm5SekxrVnVaSEJ2YVc1MGN5SXNJbVoxYkd4VWVYQmxUbUZ0WlNJNklrMXBZM0p2YzI5bWRDNUJjM0JPWlhSRGIzSmxMa052YlhCdmJtVnVkSE11VW1WemIzVnlZMlZEYjJ4c1pXTjBhVzl1VUhKdmRtbGtaWElpZlN4N0ltRnpjMlZ0WW14NUlqb2lUV2xqY205emIyWjBMa0Z6Y0U1bGRFTnZjbVV1UTI5dGNHOXVaVzUwY3k1WFpXSWlMQ0ptZFd4c1ZIbHdaVTVoYldVaU9pSk5hV055YjNOdlpuUXVRWE53VG1WMFEyOXlaUzVEYjIxd2IyNWxiblJ6TGtadmNtMXpMa0Z1ZEdsbWIzSm5aWEo1VTNSaGRHVlFjbTkyYVdSbGNpSjlYUT09IiwiS1N6dFQ4NGdBaVYwSU8vVUJSUnBPbThLNGpxRWZcdTAwMkIxSnp2Vk9DTUJsc2lVPSI6ImV5SjJZV3gxWlNJNklrTm1SRW80VGpad05VTmtPVmRNTVVob1RVVTNMWEpoVDFKVVEzVktPVVp0YVRFeloycDBUMGR3WVZWMFlscHJNRFJ3UWxkU1FXRndNRzVhTWtwZmRrTXdXRjlEVlVFMVUyTkdlVGRsTjJaNWNWODFiWGxtYWxaNmVGWkJXa050ZUZkd2JFd3pVMlZJUlRZeVR6QnlXRWxLV21OSllWcHhOblJWTmtwT2MwTnZlSEphWkZKc1IxbzBOM2QyTTFvMmEzaDVWelZsUjFsdmJtVk5JaXdpWm05eWJVWnBaV3hrVG1GdFpTSTZJbDlmVW1WeGRXVnpkRlpsY21sbWFXTmhkR2x2YmxSdmEyVnVJbjA9In0=-->
+<!DOCTYPE html><html lang="pt-BR" class="overflow-x-hidden"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    
+    <link rel="stylesheet" href="css/app.f1ymoc83g3.css">
+    <link rel="stylesheet" href="css/Zimo.Web.cs13jjodd8.styles.css">
+    <script type="importmap">{
+  "imports": {
+    "./Components/Layout/ReconnectModal.razor.js": "./Components/Layout/ReconnectModal.abdmv1u4y3.razor.js",
+    "./Zimo.Web.lib.module.js": "./Zimo.Web.zvmb53j2qd.lib.module.js",
+    "./_content/Blazor-ApexCharts/js/apexcharts.esm.js": "./_content/Blazor-ApexCharts/js/apexcharts.esm.h882x6wr7v.js",
+    "./_content/Blazor-ApexCharts/js/blazor-apexcharts.js": "./_content/Blazor-ApexCharts/js/blazor-apexcharts.zql1jd3hot.js",PROMISSE_SECRET_KEY=sua_chave_live_aqui
+PORT=3000
+    "./_content/BlazorJSComponents/BlazorJSComponents.lib.module.js": "./_content/BlazorJSComponents/BlazorJSComponents.bcdqxdgmpp.lib.module.js",
+    "./_content/BlazorJSComponents/component.mjs": "./_content/BlazorJSComponents/component.umwivz36eu.mjs",
+    "./_framework/blazor.server.js": "./_framework/blazor.server.dy8h75y8gn.js",
+    "./_framework/blazor.web.js": "./_framework/blazor.web.mgww215af1.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ipgw8s5nsa.js",
+    "./_framework/dotnet.native.js": "./_framework/dotnet.native.4xbsgn06op.js",
+    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.zj9dll5ffg.js",
+    "./assets/js/modules/auth.js": "./assets/js/modules/auth.zvoawspflk.js",
+    "./assets/js/modules/landing.js": "./assets/js/modules/landing.ck2mxs3c57.js",
+    "./assets/js/modules/product.js": "./assets/js/modules/product.zze5mml4i2.js",
+    "./assets/js/modules/turnstile.js": "./assets/js/modules/turnstile.r2x18usqh0.js",
+    "_framework/resource-collection.js": "./_framework/resource-collection.vav03.js",
+    "_framework/resource-collection.js.gz": "./_framework/resource-collection.vav03.js.gz"
+  },
+  "integrity": {
+    "./Components/Layout/ReconnectModal.abdmv1u4y3.razor.js": "sha256-5u+v90fOttEFzE2qHMGMOXmy93Ik/BaGqLrrnu6mdGU=",
+    "./Components/Layout/ReconnectModal.razor.js": "sha256-5u+v90fOttEFzE2qHMGMOXmy93Ik/BaGqLrrnu6mdGU=",
+    "./Zimo.Web.lib.module.js": "sha256-Yfb+LQrqRdTXnf4vSD2PbFXr2XTufJ+rciW3oov9SO8=",
+    "./Zimo.Web.zvmb53j2qd.lib.module.js": "sha256-Yfb+LQrqRdTXnf4vSD2PbFXr2XTufJ+rciW3oov9SO8=",
+    "./_content/Blazor-ApexCharts/js/apexcharts.esm.h882x6wr7v.js": "sha256-Me/0pVM/DeNNyCbOqiYTyK/B2Xdev4YSA0cw3FI0I0g=",
+    "./_content/Blazor-ApexCharts/js/apexcharts.esm.js": "sha256-Me/0pVM/DeNNyCbOqiYTyK/B2Xdev4YSA0cw3FI0I0g=",
+    "./_content/Blazor-ApexCharts/js/blazor-apexcharts.js": "sha256-pSTiNp0EHiK1R8oo+Fxk/lg9ZZRfmqmR/z89YjJ2SXU=",
+    "./_content/Blazor-ApexCharts/js/blazor-apexcharts.zql1jd3hot.js": "sha256-pSTiNp0EHiK1R8oo+Fxk/lg9ZZRfmqmR/z89YjJ2SXU=",
+    "./_content/BlazorJSComponents/BlazorJSComponents.bcdqxdgmpp.lib.module.js": "sha256-9aRtRgYSyC6Doou0+NgVYF8wgl2ShwV5gN+iouVH0Oo=",
+    "./_content/BlazorJSComponents/BlazorJSComponents.lib.module.js": "sha256-9aRtRgYSyC6Doou0+NgVYF8wgl2ShwV5gN+iouVH0Oo=",
+    "./_content/BlazorJSComponents/component.mjs": "sha256-thD16Xvo9ztSSecDjYhmFmjCYJ4AqeNDcaAJlsuW4Hs=",
+    "./_content/BlazorJSComponents/component.umwivz36eu.mjs": "sha256-thD16Xvo9ztSSecDjYhmFmjCYJ4AqeNDcaAJlsuW4Hs=",
+    "./_content/Microsoft.AspNetCore.Components.WebAssembly.Authentication/AuthenticationService.js": "sha256-kJXKqRCleT/Jk1wJUhUu24r2LAA7IWVYmdoENizE38M=",
+    "./_framework/blazor.server.dy8h75y8gn.js": "sha256-a/08ZF3zAqa8gn5GhsEcHRJcMKqeR6TCCxUAPcJapjU=",
+    "./_framework/blazor.server.js": "sha256-a/08ZF3zAqa8gn5GhsEcHRJcMKqeR6TCCxUAPcJapjU=",
+    "./_framework/blazor.web.js": "sha256-ViLCLurBA5N1At+20Qg9O+CWa564UoDh01wE5snHlZU=",
+    "./_framework/blazor.web.mgww215af1.js": "sha256-ViLCLurBA5N1At+20Qg9O+CWa564UoDh01wE5snHlZU=",
+    "./_framework/blazor.webassembly.js": "sha256-3lCWrko3zwspV40aQhs2S/IMkRSarnHRKIdkHhuXIBA=",
+    "./_framework/dotnet.ipgw8s5nsa.js": "sha256-att6S6QKj6zrTGVF3Rdxz5zQ2i9VrAgu4l4k1V50GLs=",
+    "./_framework/dotnet.js": "sha256-att6S6QKj6zrTGVF3Rdxz5zQ2i9VrAgu4l4k1V50GLs=",
+    "./_framework/dotnet.native.4xbsgn06op.js": "sha256-WHdERxxgCQA79nOtWAOvxQ2f7p1kEx+swJwfE4AE9Nk=",
+    "./_framework/dotnet.native.js": "sha256-WHdERxxgCQA79nOtWAOvxQ2f7p1kEx+swJwfE4AE9Nk=",
+    "./_framework/dotnet.runtime.js": "sha256-YdXsn/a7hb+UMypOFCf8bmv3S6PbDPewiNWqmUM/1dk=",
+    "./_framework/dotnet.runtime.zj9dll5ffg.js": "sha256-YdXsn/a7hb+UMypOFCf8bmv3S6PbDPewiNWqmUM/1dk=",
+    "./assets/js/modules/auth.js": "sha256-f/zI6Z9dwdBqQGI6udsuCZpMf6H3AvL8vGADQPQM9Fg=",
+    "./assets/js/modules/auth.zvoawspflk.js": "sha256-f/zI6Z9dwdBqQGI6udsuCZpMf6H3AvL8vGADQPQM9Fg=",
+    "./assets/js/modules/landing.ck2mxs3c57.js": "sha256-fJfggj91oDVYQq4lDxI1H+yZohE3QgLDpVfqo9grhkk=",
+    "./assets/js/modules/landing.js": "sha256-fJfggj91oDVYQq4lDxI1H+yZohE3QgLDpVfqo9grhkk=",
+    "./assets/js/modules/product.js": "sha256-0eZOnxxFAxHW8D0EFSmi5YVwI660UtpJB+2SnVKnn6I=",
+    "./assets/js/modules/product.zze5mml4i2.js": "sha256-0eZOnxxFAxHW8D0EFSmi5YVwI660UtpJB+2SnVKnn6I=",
+    "./assets/js/modules/turnstile.js": "sha256-TSIZ8B3Oe4H7fvfWk+fWVMWNU8q+QnYIp32E+PFY8To=",
+    "./assets/js/modules/turnstile.r2x18usqh0.js": "sha256-TSIZ8B3Oe4H7fvfWk+fWVMWNU8q+QnYIp32E+PFY8To=",
+    "./_framework/resource-collection.vav03.js": "sha256-UzTfogBo+D8JSj2Q57LlVpbG3hiYBEXDMwoHWmdBD9I=",
+    "./_framework/resource-collection.vav03.js.gz": "sha256-UzTfogBo+D8JSj2Q57LlVpbG3hiYBEXDMwoHWmdBD9I="
+  }
+}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://i.ibb.co/wNFrWb68/Design-sem-nome-3.png">
+    <title>HACK 8 BALL PRO - Acesso VIP</title>
+    <style>
+        :root {
+            --aimora-pink: #ff0f7b;
+            --aimora-pink-glow: #ff4da1;
+        }
+
+        .bg-brand {
+            background-color: var(--aimora-pink) !important;
+        }
+
+        .hover\:bg-brand-glow:hover {
+            background-color: var(--aimora-pink-glow) !important;
+        }
+
+        .text-brand-glow {
+            color: var(--aimora-pink-glow) !important;
+        }
+
+        .bg-brand\/10 {
+            background-color: rgb(255 15 123 / 0.1) !important;
+        }
+
+        .bg-brand\/15 {
+            background-color: rgb(255 15 123 / 0.15) !important;
+        }
+
+        .border-brand\/20 {
+            border-color: rgb(255 15 123 / 0.2) !important;
+        }
+
+        .hover\:border-brand\/25:hover,
+        .hover\:border-brand\/30:hover,
+        .hover\:border-brand\/40:hover {
+            border-color: rgb(255 15 123 / 0.35) !important;
+        }
+
+        .group:hover .group-hover\:bg-brand\/20 {
+            background-color: rgb(255 15 123 / 0.2) !important;
+        }
+
+        .peer:checked ~ .peer-checked\:border-brand,
+        .peer:checked ~ * .peer-checked\:border-brand {
+            border-color: var(--aimora-pink) !important;
+        }
+
+        .peer:checked ~ .peer-checked\:bg-brand\/10,
+        .peer:checked ~ * .peer-checked\:bg-brand\/10 {
+            background-color: rgb(255 15 123 / 0.1) !important;
+        }
+
+        .text-purple-400 {
+            color: #ff4da1 !important;
+        }
+
+        .text-purple-300 {
+            color: #ff85be !important;
+        }
+
+        .checkout-shell {
+            position: relative;
+            overflow: hidden;
+            border-color: transparent !important;
+            background: transparent;
+            box-shadow: none;
+        }
+
+        .checkout-shell::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: transparent;
+        }
+
+        .checkout-shell > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .gateway-panel {
+            border: 0;
+            background: transparent;
+            box-shadow: none;
+        }
+
+        .checkout-intro {
+            margin-bottom: 20px;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            box-shadow: none;
+        }
+
+        .checkout-intro-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .checkout-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 12px;
+            border-radius: 9999px;
+            border: 1px solid rgb(148 163 184 / 0.14);
+            background: rgb(15 23 42 / 0.55);
+            color: rgb(255 255 255 / 0.92);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        .checkout-label-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 10px;
+            border-radius: 9999px;
+            border: 1px solid rgb(148 163 184 / 0.14);
+            background: rgb(15 23 42 / 0.55);
+            color: rgb(255 255 255 / 0.92);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .checkout-badge::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background: currentColor;
+            box-shadow: 0 0 12px currentColor;
+        }
+
+        .checkout-title {
+            margin: 0;
+            color: white;
+            font-size: 30px;
+            line-height: 1.05;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+        }
+
+        .checkout-description {
+            margin: 10px 0 0;
+            color: rgb(226 232 240);
+            font-size: 13px;
+            line-height: 1.7;
+            max-width: 30rem;
+        }
+
+        .checkout-product-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 1px solid rgb(148 163 184 / 0.12);
+            background: rgb(15 23 42 / 0.55);
+            box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.03);
+        }
+
+        .checkout-product-icon img {
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+        }
+
+        .checkout-feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .checkout-feature-card {
+            border-radius: 14px;
+            border: 1px solid rgb(148 163 184 / 0.12);
+            background: rgb(15 23 42 / 0.42);
+            padding: 12px 13px;
+        }
+
+        .checkout-feature-label {
+            display: block;
+            margin-bottom: 5px;
+            color: rgb(148 163 184);
+            font-size: 10px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .checkout-feature-value {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .checkout-feature-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            flex-shrink: 0;
+            background: var(--aimora-pink);
+            box-shadow: 0 0 12px rgb(255 15 123 / 0.35);
+        }
+
+        .checkout-shell .text-slate-500,
+        .checkout-shell .text-slate-400,
+        .checkout-shell .text-slate-300,
+        #payment-feedback .text-slate-500,
+        #payment-feedback .text-slate-400,
+        #payment-feedback .text-slate-300 {
+            color: rgb(226 232 240) !important;
+        }
+
+        .gateway-kv {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .gateway-kv span:first-child {
+            color: rgb(226 232 240);
+            font-size: 11px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        .gateway-kv strong {
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: right;
+        }
+
+        .payment-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            padding: 5px 10px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+
+        .payment-badge.pending {
+            color: rgb(253 224 71);
+            background: rgb(234 179 8 / 0.12);
+            border-color: rgb(234 179 8 / 0.2);
+        }
+
+        .payment-badge.success {
+            color: rgb(110 231 183);
+            background: rgb(16 185 129 / 0.12);
+            border-color: rgb(16 185 129 / 0.2);
+        }
+
+        .payment-badge.error {
+            color: rgb(253 164 175);
+            background: rgb(244 63 94 / 0.12);
+            border-color: rgb(244 63 94 / 0.2);
+        }
+
+        .pix-qr-card {
+            border: 1px solid rgb(148 163 184 / 0.14);
+            background: linear-gradient(180deg, rgb(15 23 42 / 0.82), rgb(2 6 23 / 0.92));
+        }
+
+        .security-seals {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .security-seal {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 10px;
+            border-radius: 9999px;
+            border: 1px solid rgb(148 163 184 / 0.14);
+            background: rgb(15 23 42 / 0.45);
+            color: rgb(255 255 255);
+            font-size: 10px;
+            line-height: 1;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .security-seal svg {
+            width: 12px;
+            height: 12px;
+            color: rgb(110 231 183);
+            flex-shrink: 0;
+        }
+
+        .pix-code-card {
+            border: 1px solid rgb(255 15 123 / 0.12);
+            background: linear-gradient(180deg, rgb(255 15 123 / 0.06), rgb(2 6 23 / 0.82));
+            box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.03);
+        }
+
+        .pix-code-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .pix-code-box {
+            border-radius: 18px;
+            border: 1px solid rgb(148 163 184 / 0.12);
+            background: rgb(2 6 23 / 0.82);
+            padding: 12px;
+        }
+
+        .pix-code-box textarea {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 11px;
+            line-height: 1.65;
+            color: white !important;
+        }
+
+        .pix-code-helper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .mini-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border-radius: 9999px;
+            border: 1px solid rgb(234 179 8 / 0.2);
+            background: rgb(234 179 8 / 0.1);
+            color: rgb(253 224 71);
+            padding: 5px 9px;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        .mini-status::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 9999px;
+            background: currentColor;
+            box-shadow: 0 0 12px currentColor;
+        }
+
+        .pix-qr-frame {
+            position: relative;
+            border-radius: 20px;
+            padding: 14px;
+            background:
+                linear-gradient(135deg, rgb(255 15 123 / 0.15), rgb(255 255 255 / 0.04)),
+                rgb(255 255 255);
+            box-shadow: 0 16px 40px rgb(255 15 123 / 0.18);
+        }
+
+        .pix-qr-frame img {
+            display: block;
+            width: 100%;
+            border-radius: 14px;
+            background: white;
+        }
+
+        .checkout-step {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .checkout-step-index {
+            width: 22px;
+            height: 22px;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 11px;
+            font-weight: 700;
+            color: white;
+            background: linear-gradient(135deg, rgb(255 15 123), rgb(255 77 161));
+            box-shadow: 0 8px 24px rgb(255 15 123 / 0.25);
+        }
+
+        .checkout-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        @media (max-width: 640px) {
+            .checkout-summary-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .checkout-intro-top {
+                flex-direction: column;
+            }
+
+            .checkout-feature-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+    </style></head>
+
+<body class="overflow-x-hidden"><div class="min-h-screen bg-gray-950">
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent"><div class="max-w-6xl mx-auto px-4 sm:px-6"><div class="flex items-center justify-between h-16"><a href="index.html" class="flex items-center gap-2.5"><img src="https://i.ibb.co/wNFrWb68/Design-sem-nome-3.png" alt="AIMORA" class="w-8 h-8">
+                <span class="text-lg font-bold text-white tracking-widest font-mono">AIMORA</span></a>
+
+            <nav class="hidden md:flex items-center gap-8"><a href="#checkout" class="text-sm text-slate-500 hover:text-white transition-colors">Planos</a>
+                            <a href="#recursos" class="text-sm text-slate-500 hover:text-white transition-colors">Recursos</a>
+                            <a href="#faq" class="text-sm text-slate-500 hover:text-white transition-colors">FAQ</a></nav>
+
+            <div class="hidden md:flex items-center gap-3"><a href="https://discord.gg/3pS273jKJ3" target="_blank" rel="noopener" class="text-sm text-slate-400 hover:text-white transition-colors">
+                    Free
+                </a>
+                <a href="zimo-cs2.html" class="text-sm font-bold text-white px-4 py-1.5 rounded-lg bg-brand hover:bg-brand-glow transition-colors tracking-wide">
+                    Premium
+                </a></div>
+
+            <button id="menu-btn" class="md:hidden text-slate-400 hover:text-white p-1.5 transition-colors" aria-label="Menu"><svg class="text-current" width="20" height="20" style="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"></rect><line x1="40" y1="128" x2="216" y2="128" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></line><line x1="40" y1="64" x2="216" y2="64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></line><line x1="40" y1="192" x2="216" y2="192" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></line></svg></button></div>
+
+        <div id="mobile-menu" class="hidden md:hidden pb-4 border-t border-edge mt-2 pt-3"><div class="flex flex-col gap-1"><a href="#checkout" class="text-slate-400 hover:text-white px-3 py-2 rounded-lg hover:bg-raised transition-all text-sm">Planos</a>
+                <a href="#recursos" class="text-slate-400 hover:text-white px-3 py-2 rounded-lg hover:bg-raised transition-all text-sm">Recursos</a>
+                <a href="#faq" class="text-slate-400 hover:text-white px-3 py-2 rounded-lg hover:bg-raised transition-all text-sm">FAQ</a>
+                <div class="flex gap-2 pt-2"><a href="https://discord.gg/3pS273jKJ3" target="_blank" rel="noopener" class="flex-1 text-center text-sm text-slate-400 py-2 rounded-lg border border-edge">Free</a>
+                    <a href="zimo-cs2.html" class="flex-1 text-center text-sm font-bold text-white py-2 rounded-lg bg-brand tracking-wide">Premium</a></div></div></div></div></header><section class="relative min-h-[70vh] flex items-center pt-24 pb-16 sm:pt-28 sm:pb-20 bg-ground product-hero-mesh noise overflow-hidden" style="--product-accent: #FF0F7B22;"><div class="absolute inset-0 opacity-[0.03]" style="background-image: linear-gradient(#FF0F7B80 1px, transparent 1px), linear-gradient(90deg, #FF0F7B80 1px, transparent 1px); background-size: 32px 32px"></div>
+
+    <div class="absolute top-1/4 left-[10%] w-64 h-64 rounded-full blur-[100px] opacity-20" style="background: #FF0F7B"></div>
+    <div class="absolute bottom-1/4 right-[15%] w-48 h-48 rounded-full blur-[80px] opacity-15" style="background: #FF0F7B"></div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 w-full"><a href="#checkout" class="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-300 transition-colors mb-8 anim-fade-up font-mono tracking-wide uppercase"><svg class="text-current" width="14" height="14" style="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"></rect><line x1="216" y1="128" x2="40" y2="128" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></line><polyline points="112 56 40 128 112 200" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></polyline></svg>
+            <span>Comprar Agora</span></a>
+
+        <div class="flex flex-col lg:flex-row lg:items-center lg:gap-12"><div class="flex-1"><div class="flex items-center gap-3 mb-5 anim-fade-up" style="transition-delay: 50ms"><span class="font-mono text-[11px] px-2.5 py-1 tracking-widest uppercase border rounded-md" style="color: #FF0F7B; border-color: #FF0F7B30; background: #FF0F7B10;">8 Ball Pool</span><span class="font-mono text-[11px] px-2.5 py-1 bg-brand/10 text-brand-glow border border-brand/20 tracking-widest uppercase rounded-md">Treinos</span></div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight mb-4 anim-slide-right flex items-center gap-4" style="transition-delay: 100ms"><img src="https://i.ibb.co/wNFrWb68/Design-sem-nome-3.png" alt="AIMORA" class="w-12 h-12 sm:w-16 sm:h-16 inline-block">HACK 8 BALL PRO</h1>
+
+                <p class="text-lg sm:text-xl text-slate-400 max-w-2xl font-light leading-relaxed mb-8 anim-fade-up" style="transition-delay: 150ms">O melhor e mais completo Hack VIP para 8 Ball Pool: Linhas infinitas, Auto-play e Anti-ban 100% seguro. Funciona perfeitamente em Android, iOS, PC e Mac.</p><div class="flex flex-wrap gap-4 sm:gap-6 anim-fade-up" style="transition-delay: 200ms"><div class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full" style="background: #FF0F7B"></div>
+                                <span class="font-mono text-xs text-slate-300 tracking-wide">Linhas Infinitas</span></div><div class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full" style="background: #FF0F7B"></div>
+                                <span class="font-mono text-xs text-slate-300 tracking-wide">Auto-Play</span></div><div class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full" style="background: #FF0F7B"></div>
+                                <span class="font-mono text-xs text-slate-300 tracking-wide">Anti-Ban 100%</span></div><div class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full" style="background: #FF0F7B"></div>
+                                <span class="font-mono text-xs text-slate-300 tracking-wide">Android/iOS/PC/Mac</span></div></div></div></div><div class="mt-10 lg:mt-0 lg:w-[340px] shrink-0 anim-scale" style="transition-delay: 250ms"></div></div></div></section><section class="relative py-16 sm:py-20 bg-deep noise"><div class="max-w-4xl mx-auto px-4 sm:px-6"><div class="mb-8 anim-slide-left"><h2 class="text-2xl sm:text-3xl font-bold text-white mb-2 tracking-tight">Veja em ação</h2>
+                <p class="text-sm text-slate-500">Demonstração do Hack em funcionamento.</p></div>
+
+            <div class="anim-scale rounded-xl overflow-hidden border border-edge product-banner-glow bg-black" style="--glow-color: #FF0F7B; transition-delay: 75ms">
+                <div id="showcase-video-container" style="position:relative;width:100%;aspect-ratio:16/9;background:#000;"><iframe id="showcase-video-frame" src="https://player.vimeo.com/video/1199252315?title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" style="position:absolute;inset:0;width:100%;height:100%;" title="Veja em ação"></iframe></div><script src="https://player.vimeo.com/api/player.js"></script>
+            </div>
+            <div class="mt-6 flex justify-center">
+                <a href="#checkout" class="inline-flex items-center justify-center gap-2 px-6 py-3 text-white font-bold text-sm sm:text-base bg-brand hover:bg-brand/90 rounded-xl transition-all duration-200 shadow-[0_14px_34px_rgba(255,15,123,0.18)]">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m7-7H5"></path></svg>
+                    Adquirir agora
+                </a>
+            </div></div></section><section class="relative py-20 sm:py-24 bg-ground noise"><div class="max-w-5xl mx-auto px-4 sm:px-6"><div class="mb-12 anim-slide-left"><h2 class="text-2xl sm:text-3xl font-bold text-white mb-2 tracking-tight">Funcionalidades do Hack</h2>
+            <p class="text-sm text-slate-500">As melhores funções para você dominar todas as partidas.</p></div><div class="bento-features"><div class="anim-scale group bg-card rounded-xl border border-edge hover:border-brand/25 transition-all overflow-hidden card-hover p-7" style="transition-delay: 0ms"><div class="flex items-start gap-4"><div class="icon-glow w-10 h-10 rounded-lg bg-brand/10 border border-brand/20 flex items-center justify-center shrink-0 group-hover:bg-brand/20 transition-colors"><svg class="text-brand-glow" width="20" height="20" style="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"></rect><path d="M128,56C48,56,16,128,16,128s32,72,112,72,112-72,112-72S208,56,128,56Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></path><circle cx="128" cy="128" r="40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></circle></svg></div>
+                            <div><h3 class="font-bold text-white text-sm mb-1">Linhas Infinitas (Aimbot)</h3>
+                                <p class="text-sm text-slate-400 leading-relaxed font-light">Linhas de trajetória 100% precisas e estendidas, mostrando o caminho exato de todas as bolas, incluindo tabelas.</p></div></div></div><div class="anim-fade-up group bg-card rounded-xl border border-edge hover:border-brand/25 transition-all overflow-hidden card-hover p-5" style="transition-delay: 75ms"><div class="flex items-start gap-4"><div class="icon-glow w-10 h-10 rounded-lg bg-brand/10 border border-brand/20 flex items-center justify-center shrink-0 group-hover:bg-brand/20 transition-colors"><svg class="text-brand-glow" width="20" height="20" style="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"></rect><line x1="128" y1="232" x2="128" y2="200" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></line><circle cx="128" cy="128" r="88" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></circle><line x1="128" y1="24" x2="128" y2="56" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></line><line x1="24" y1="128" x2="56" y2="128" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></line><line x1="232" y1="128" x2="200" y2="128" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></line><circle cx="128" cy="128" r="32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></circle></svg></div>
+                            <div><h3 class="font-bold text-white text-sm mb-1">Auto-Play (Bot Jogador)</h3>
+                                <p class="text-sm text-slate-400 leading-relaxed font-light">Ative o bot e ele jogará sozinho por você com perfeição, calculando a melhor jogada, força e efeito para encaçapar.</p></div></div></div><div class="anim-fade-up group bg-card rounded-xl border border-edge hover:border-brand/25 transition-all overflow-hidden card-hover p-5" style="transition-delay: 150ms"><div class="flex items-start gap-4"><div class="icon-glow w-10 h-10 rounded-lg bg-brand/10 border border-brand/20 flex items-center justify-center shrink-0 group-hover:bg-brand/20 transition-colors"><svg class="text-brand-glow" width="20" height="20" style="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"></rect><line x1="128" y1="128" x2="224" y2="32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></line><path d="M195.88,60.12a95.88,95.88,0,1,0,18.77,26.49" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></path><path d="M161.94,94.06a48,48,0,1,0,14,31.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></path></svg></div>
+                            <div><h3 class="font-bold text-white text-sm mb-1">Anti-Ban &amp; Segurança</h3>
+                                <p class="text-sm text-slate-400 leading-relaxed font-light">Sistema exclusivo de proteção contra bans da Miniclip. Bypass atualizado diariamente para segurança total da sua conta.</p></div></div></div><div class="anim-fade-up group bg-card rounded-xl border border-edge hover:border-brand/25 transition-all overflow-hidden card-hover p-5" style="transition-delay: 225ms"><div class="flex items-start gap-4"><div class="icon-glow w-10 h-10 rounded-lg bg-brand/10 border border-brand/20 flex items-center justify-center shrink-0 group-hover:bg-brand/20 transition-colors"><svg class="text-brand-glow" width="20" height="20" style="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"></rect><polyline points="200 112 248 80 248 176 200 144" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></polyline><line x1="48" y1="40" x2="208" y2="216" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></line><path d="M113.06,64H192a8,8,0,0,1,8,8v87.63" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></path><path d="M186.18,192H32a8,8,0,0,1-8-8V72a8,8,0,0,1,8-8H69.82" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></path></svg></div>
+                            <div><h3 class="font-bold text-white text-sm mb-1">Previsão de Tabelas</h3>
+                                <p class="text-sm text-slate-400 leading-relaxed font-light">O sistema calcula e mostra automaticamente o ponto exato para tabelas simples e duplas, impossível de errar.</p></div></div></div><div class="anim-fade-up group bg-card rounded-xl border border-edge hover:border-brand/25 transition-all overflow-hidden card-hover p-5" style="transition-delay: 300ms"><div class="flex items-start gap-4"><div class="icon-glow w-10 h-10 rounded-lg bg-brand/10 border border-brand/20 flex items-center justify-center shrink-0 group-hover:bg-brand/20 transition-colors"><svg class="text-brand-glow" width="20" height="20" style="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"></rect><path d="M216,112V56a8,8,0,0,0-8-8H48a8,8,0,0,0-8,8v56c0,96,88,120,88,120S216,208,216,112Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></path><polyline points="88 136 112 160 168 104" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></polyline></svg></div>
+                            <div><h3 class="font-bold text-white text-sm mb-1">Multi-Plataforma</h3>
+                                <p class="text-sm text-slate-400 leading-relaxed font-light">Totalmente compatível e sem necessidade de root ou jailbreak. Funciona no Android, iPhone (iOS), PC e Mac.</p></div></div></div></div></div></section>
+
+<section class="relative py-20 sm:py-24 bg-deep noise"><div class="max-w-5xl mx-auto px-4 sm:px-6"><div class="mb-12 anim-slide-left"><h2 class="text-2xl sm:text-3xl font-bold text-white mb-2 tracking-tight">Especificações</h2>
+            <p class="text-sm text-slate-500">Requisitos e compatibilidade.</p></div>
+
+        <div class="bg-card rounded-xl border border-edge p-6 anim-fade-up"><div class="spec-row"><span class="text-slate-500">Tipo</span>
+                    <span class="text-slate-200 text-right">Hack VIP / Cheat</span></div><div class="spec-row"><span class="text-slate-500">Jogo</span>
+                    <span class="text-slate-200 text-right">8 Ball Pool</span></div><div class="spec-row"><span class="text-slate-500">Sistema</span>
+                    <span class="text-slate-200 text-right">Android, iOS, PC, Mac</span></div><div class="spec-row"><span class="text-slate-500">Segurança</span>
+                    <span class="text-slate-200 text-right">Bypass / Anti-Ban 100%</span></div><div class="spec-row"><span class="text-slate-500">Atualizações</span>
+                    <span class="text-slate-200 text-right">Automáticas / Diárias</span></div><div class="spec-row"><span class="text-slate-500">Acesso</span>
+                    <span class="text-slate-200 text-right">Imediato após pagamento</span></div><div class="spec-row"><span class="text-slate-500">Suporte</span>
+                    <span class="text-slate-200 text-right">Discord 24/7</span></div></div></div></section><section class="relative py-20 sm:py-24 bg-ground"><div class="max-w-5xl mx-auto px-4 sm:px-6"><div class="bg-card rounded-xl border border-edge overflow-hidden anim-scale"><div class="p-6 sm:p-8 flex flex-col sm:flex-row gap-6 sm:gap-10"><div class="sm:w-1/3"><div class="w-12 h-12 rounded-lg bg-brand/10 border border-brand/20 flex items-center justify-center mb-4"><svg class="text-brand-glow" width="24" height="24" style="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"></rect><path d="M216,112V56a8,8,0,0,0-8-8H48a8,8,0,0,0-8,8v56c0,96,88,120,88,120S216,208,216,112Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></path><polyline points="88 136 112 160 168 104" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></polyline></svg></div>
+                        <h2 class="text-xl font-bold text-white mb-2 tracking-tight">Vantagens Exclusivas</h2>
+                        <p class="text-sm text-slate-400 font-light leading-relaxed">Não perca mais nenhuma partida. Domine ligas altas e ganhe bilhões de fichas sem esforço.</p></div>
+                    <div class="flex-1 space-y-3"><div class="flex items-start gap-3"><div class="w-5 h-5 rounded-full bg-brand/15 flex items-center justify-center shrink-0 mt-0.5"><svg class="text-brand-glow" width="12" height="12" style="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"></rect><polyline points="40 144 96 200 224 72" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></polyline></svg></div>
+                                <span class="text-sm text-slate-300 font-light">Instalação simples em 1 minuto</span></div><div class="flex items-start gap-3"><div class="w-5 h-5 rounded-full bg-brand/15 flex items-center justify-center shrink-0 mt-0.5"><svg class="text-brand-glow" width="12" height="12" style="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"></rect><polyline points="40 144 96 200 224 72" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></polyline></svg></div>
+                                <span class="text-sm text-slate-300 font-light">Não precisa de Root ou Jailbreak</span></div><div class="flex items-start gap-3"><div class="w-5 h-5 rounded-full bg-brand/15 flex items-center justify-center shrink-0 mt-0.5"><svg class="text-brand-glow" width="12" height="12" style="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"></rect><polyline points="40 144 96 200 224 72" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></polyline></svg></div>
+                                <span class="text-sm text-slate-300 font-light">Jogue nas ligas mais altas (Berlim/Veneza)</span></div><div class="flex items-start gap-3"><div class="w-5 h-5 rounded-full bg-brand/15 flex items-center justify-center shrink-0 mt-0.5"><svg class="text-brand-glow" width="12" height="12" style="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"></rect><polyline points="40 144 96 200 224 72" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></polyline></svg></div>
+                                <span class="text-sm text-slate-300 font-light">Totalmente seguro (Bypass indetectável)</span></div><div class="flex items-start gap-3"><div class="w-5 h-5 rounded-full bg-brand/15 flex items-center justify-center shrink-0 mt-0.5"><svg class="text-brand-glow" width="12" height="12" style="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"></rect><polyline points="40 144 96 200 224 72" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></polyline></svg></div>
+                                <span class="text-sm text-slate-300 font-light">Comunidade ativa com suporte 24h</span></div></div></div></div></div></section><section class="relative py-20 sm:py-24 bg-deep"><div class="max-w-2xl mx-auto px-4 sm:px-6"><div class="mb-12 anim-slide-left"><h2 class="text-2xl sm:text-3xl font-bold text-white mb-2 tracking-tight">Perguntas frequentes</h2>
+                <p class="text-sm text-slate-500">Dúvidas sobre o HACK 8 BALL PRO.</p></div>
+
+            <div class="space-y-2"><div class="faq-item anim-fade-up" style="transition-delay: 0ms"><button class="faq-btn w-full px-4 py-3.5 text-left flex items-center justify-between rounded-lg hover:bg-raised/50 transition-colors cursor-pointer"><span class="text-sm font-medium text-slate-300 pr-4">Serve pro 8 Ball Pool e pra mesa?</span>
+                            <svg class="faq-chevron w-4 h-4 text-slate-600 shrink-0 transition-transform duration-200 rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg></button>
+                        <div class="faq-content overflow-hidden transition-all duration-200 max-h-96 opacity-100"><div class="px-4 pb-3 pt-0"><p class="text-sm text-slate-500 leading-relaxed font-light">Sim. As dicas servem pro 8 Ball Pool e pra sinuca na mesa. Você adapta ao seu nível e ao seu estilo de jogo.</p></div></div></div><div class="faq-item anim-fade-up" style="transition-delay: 75ms"><button class="faq-btn w-full px-4 py-3.5 text-left flex items-center justify-between rounded-lg hover:bg-raised/50 transition-colors cursor-pointer"><span class="text-sm font-medium text-slate-300 pr-4">Preciso ser avançado?</span>
+                            <svg class="faq-chevron w-4 h-4 text-slate-600 shrink-0 transition-transform duration-200 " fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg></button>
+                        <div class="faq-content overflow-hidden transition-all duration-200 max-h-0 opacity-0"><div class="px-4 pb-3 pt-0"><p class="text-sm text-slate-500 leading-relaxed font-light">Não. Tem trilha do básico ao avançado. O plano Pro foca mais em consistência e tomada de decisão.</p></div></div></div><div class="faq-item anim-fade-up" style="transition-delay: 150ms"><button class="faq-btn w-full px-4 py-3.5 text-left flex items-center justify-between rounded-lg hover:bg-raised/50 transition-colors cursor-pointer"><span class="text-sm font-medium text-slate-300 pr-4">Como acesso após pagar?</span>
+                            <svg class="faq-chevron w-4 h-4 text-slate-600 shrink-0 transition-transform duration-200 " fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg></button>
+                        <div class="faq-content overflow-hidden transition-all duration-200 max-h-0 opacity-0"><div class="px-4 pb-3 pt-0"><p class="text-sm text-slate-500 leading-relaxed font-light">O acesso é liberado no Discord após confirmação do pagamento, com os materiais do seu plano.</p></div></div></div></div></div></section><section id="checkout" class="relative py-20 sm:py-24 bg-gradient-to-b from-ground to-deep">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+        <div class="anim-scale">
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3 tracking-tight">Comprar Acesso VIP</h2>
+            <p class="text-sm text-slate-400 mb-8 max-w-lg mx-auto font-light">
+                Selecione o plano, sua plataforma e insira seu e-mail para receber o acesso imediatamente após o pagamento.
+            </p>
+
+            <form id="checkout-form" class="checkout-shell border border-edge p-5 sm:p-6 text-left max-w-md mx-auto bg-ground rounded-2xl">
+                    <div class="checkout-intro">
+                        <div class="checkout-intro-top">
+                            <div>
+                                <span class="checkout-badge">VIP Access</span>
+                                <h2 class="checkout-title">HACK 8 BALL PRO</h2>
+                                <p class="checkout-description">Escolha seu plano e receba o acesso no e-mail logo apos a confirmacao, com pagamento rapido e liberacao imediata.</p>
+                            </div>
+                            <div class="checkout-product-icon">
+                                <img src="https://i.ibb.co/wNFrWb68/Design-sem-nome-3.png" alt="AIMORA">
+                            </div>
+                        </div>
+
+                        <div class="checkout-feature-grid">
+                            <div class="checkout-feature-card">
+                                <span class="checkout-feature-label">Acesso</span>
+                                <span class="checkout-feature-value">
+                                    <span class="checkout-feature-dot" style="background:#4ade80; box-shadow:0 0 12px rgb(74 222 128 / 0.35)"></span>
+                                    Liberacao imediata
+                                </span>
+                            </div>
+                            <div class="checkout-feature-card">
+                                <span class="checkout-feature-label">Pagamento</span>
+                                <span class="checkout-feature-value">
+                                    <span class="checkout-feature-dot"></span>
+                                    Pix rapido e seguro
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gateway-panel mb-5 p-4 rounded-xl">
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <div class="mb-3">
+                                    <span class="checkout-label-pill">Valor Atual</span>
+                                </div>
+                                <div class="text-4xl sm:text-[42px] leading-none font-extrabold text-white tracking-tighter" id="display-price">R$ 60,00</div>
+                                <div id="display-price-note" class="mt-2 text-xs text-slate-300">Valor do Plano Mensal para iPhone iOS.</div>
+                                <div class="mt-2 inline-flex items-center gap-2 text-sm font-medium">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-sm"></span>
+                                    <span class="text-emerald-300">Pagamento rapido</span>
+                                    <span class="text-sky-300">via Pix</span>
+                                </div>
+                            </div>
+                            <div class="shrink-0 text-[11px] text-emerald-300 pt-1 font-bold tracking-[0.18em] uppercase">
+                                Pix liberado
+                            </div>
+                        </div>
+                        <div class="security-seals">
+                            <span class="security-seal">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"></path></svg>
+                                Ambiente seguro
+                            </span>
+                            <span class="security-seal">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"></path></svg>
+                                Verificacao ativa
+                            </span>
+                            <span class="security-seal">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11V7m0 8h.01"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z"></path></svg>
+                                Anti fraude
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 mb-5">
+                        <label class="cursor-pointer block" data-plan-option="semanal">
+                            <input type="radio" name="plano" value="semanal" class="peer sr-only" style="display:none">
+                            <div class="flex items-center justify-between gap-3 p-4 border border-slate-700 rounded-xl bg-slate-800/20 peer-checked:border-brand peer-checked:bg-brand/10 hover:border-brand/40 hover:-translate-y-0.5 transition-all duration-200">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="min-w-0">
+                                        <div class="text-white font-semibold text-sm tracking-wide">Plano Semanal</div>
+                                        <div class="text-xs text-slate-300 mt-1">7 dias de acesso imediato</div>
+                                    </div>
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <div class="text-[15px] text-brand-glow font-bold tracking-tight" data-plan-price="semanal">R$ 24,90</div>
+                                </div>
+                            </div>
+                        </label>
+
+                        <label class="cursor-pointer block" data-plan-option="mensal">
+                            <input type="radio" name="plano" value="mensal" class="peer sr-only" style="display:none" checked>
+                            <div class="flex items-center justify-between gap-3 p-4 border border-slate-700 rounded-xl bg-slate-800/20 peer-checked:border-brand peer-checked:bg-brand/10 hover:border-brand/40 hover:-translate-y-0.5 transition-all duration-200">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="min-w-0">
+                                        <div class="text-white font-semibold text-sm tracking-wide">Plano Mensal</div>
+                                        <div class="text-xs text-brand-glow mt-1">Mais procurado pelos clientes</div>
+                                    </div>
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <div class="text-[15px] text-brand-glow font-bold tracking-tight" data-plan-price="mensal">R$ 59,90</div>
+                                </div>
+                            </div>
+                        </label>
+
+                        <label class="cursor-pointer block" data-plan-option="anual">
+                            <input type="radio" name="plano" value="anual" class="peer sr-only" style="display:none">
+                            <div class="flex items-center justify-between gap-3 p-4 border border-slate-700 rounded-xl bg-slate-800/20 peer-checked:border-brand peer-checked:bg-brand/10 hover:border-brand/40 hover:-translate-y-0.5 transition-all duration-200">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="min-w-0">
+                                        <div class="text-white font-semibold text-sm tracking-wide">Plano Anual</div>
+                                        <div class="text-xs text-emerald-300 mt-1">Melhor custo-beneficio</div>
+                                    </div>
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <div class="text-[15px] text-brand-glow font-bold tracking-tight" data-plan-price="anual">R$ 197,90</div>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 mb-4">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="plataforma" value="android" class="peer sr-only" style="display:none" checked>
+                            <div class="px-4 py-3 text-center border border-slate-700 rounded-xl bg-slate-800/20 peer-checked:border-brand peer-checked:bg-brand/10 hover:border-brand/40 transition-all duration-200">
+                                <div class="text-xs uppercase tracking-[0.2em] text-slate-300 mb-1">Plataforma</div>
+                                <div class="text-white font-semibold">Android</div>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="plataforma" value="ios" class="peer sr-only" style="display:none">
+                            <div class="px-4 py-3 text-center border border-slate-700 rounded-xl bg-slate-800/20 peer-checked:border-brand peer-checked:bg-brand/10 hover:border-brand/40 transition-all duration-200">
+                                <div class="text-xs uppercase tracking-[0.2em] text-slate-300 mb-1">Plataforma</div>
+                                <div class="text-white font-semibold">iPhone iOS</div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="relative mb-5">
+                        <input id="checkout-email" name="email" type="email" placeholder="Digite o gmail" required class="w-full px-4 py-4 text-sm text-white border border-slate-700 rounded-xl bg-slate-800/30 focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/30 transition-all duration-200 placeholder:text-slate-400">
+                    </div>
+
+                    <div class="space-y-3">
+                        <button id="buy-now-button" type="submit" class="w-full flex items-center justify-center gap-2 px-6 py-4 text-white font-bold text-base bg-brand hover:bg-brand/90 rounded-xl transition-all duration-200">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                            Comprar agora
+                        </button>
+                    </div>
+
+                    <div id="payment-feedback" class="hidden mt-5 space-y-4">
+                        <div class="gateway-panel rounded-2xl p-4 sm:p-5 space-y-4">
+                            <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                                <div>
+                                    <div class="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand/10 px-3 py-1 text-[11px] uppercase tracking-[0.22em] text-brand-glow">
+                                        Pagamento Pix
+                                    </div>
+                                    <p id="payment-status" class="mt-3 text-sm leading-relaxed text-slate-200"></p>
+                                </div>
+                                <span id="payment-badge" class="payment-badge pending">Aguardando</span>
+                            </div>
+
+                            <div class="grid gap-4 lg:grid-cols-[230px,1fr]">
+                                <div class="pix-qr-card rounded-2xl p-4 space-y-3">
+                                    <div class="pix-qr-frame">
+                                        <img id="pix-qr-image" alt="QR Code Pix" src="" class="hidden">
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-semibold text-white">Escaneie o QR Code</p>
+                                        <p class="mt-1 text-xs leading-relaxed text-slate-400">Abra o app do seu banco, escolha pagar com Pix e escaneie o QR Code para concluir.</p>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-4">
+                                    <div class="gateway-panel rounded-2xl p-4">
+                                        <div class="flex items-center justify-between gap-3">
+                                            <div>
+                                                <p class="text-sm font-semibold text-white">Resumo da cobranca</p>
+                                                <p class="mt-1 text-xs text-slate-400">Dados do pedido gerado diretamente na gateway.</p>
+                                            </div>
+                                            <span class="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-emerald-300">
+                                                Confirmacao rapida
+                                            </span>
+                                        </div>
+
+                                        <div class="checkout-summary-grid mt-4">
+                                            <div class="rounded-xl border border-slate-700/70 bg-slate-950/50 p-3">
+                                                <div class="gateway-kv"><span>Valor</span><strong id="summary-amount">R$ 60,00</strong></div>
+                                            </div>
+                                            <div class="rounded-xl border border-slate-700/70 bg-slate-950/50 p-3">
+                                                <div class="gateway-kv"><span>Plano</span><strong id="summary-plan">Plano Mensal</strong></div>
+                                            </div>
+                                            <div class="rounded-xl border border-slate-700/70 bg-slate-950/50 p-3">
+                                                <div class="gateway-kv"><span>Plataforma</span><strong id="summary-platform">Android</strong></div>
+                                            </div>
+                                            <div class="rounded-xl border border-slate-700/70 bg-slate-950/50 p-3">
+                                                <div class="gateway-kv"><span>Expira em</span><strong id="summary-expiration">30 min</strong></div>
+                                            </div>
+                                        </div>
+
+                                        <div class="mt-3 space-y-2 rounded-xl border border-slate-700/70 bg-slate-950/50 p-3">
+                                            <div class="gateway-kv"><span>Email</span><strong id="summary-email">-</strong></div>
+                                            <div class="gateway-kv"><span>ID da cobranca</span><strong id="summary-transaction">-</strong></div>
+                                        </div>
+                                    </div>
+
+                                    <div id="pix-code-wrapper" class="hidden pix-code-card rounded-2xl p-4 space-y-4">
+                                        <div class="pix-code-actions">
+                                            <div>
+                                                <div class="flex items-center gap-2 flex-wrap">
+                                                    <label for="pix-copy-code" class="block text-xs uppercase tracking-[0.2em] text-white">Pix copia e cola</label>
+                                                </div>
+                                                <p class="mt-1 text-xs text-slate-300">Cole o codigo no app do seu banco se preferir pagar manualmente sem escanear o QR Code.</p>
+                                            </div>
+                                            <button id="copy-pix-button" type="button" class="inline-flex items-center justify-center rounded-lg border border-brand/30 bg-brand/10 px-4 py-2 text-xs font-semibold text-brand-glow transition-colors hover:bg-brand/20">
+                                                Copiar codigo Pix
+                                            </button>
+                                        </div>
+                                        <div class="pix-code-box">
+                                            <textarea id="pix-copy-code" readonly class="w-full min-h-[120px] resize-none border-0 bg-transparent px-1 py-1 text-xs leading-relaxed text-white focus:outline-none"></textarea>
+                                        </div>
+                                        <div class="pix-code-helper">
+                                            <p class="text-[11px] text-white">Pagamento identificado automaticamente apos a confirmacao da transacao.</p>
+                                            <button id="refresh-status-button" type="button" class="inline-flex items-center justify-center rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-4 py-2 text-xs font-semibold text-emerald-300 transition-colors hover:bg-emerald-500/20">
+                                                Atualizar status
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="gateway-panel rounded-2xl p-4 space-y-3">
+                                        <p class="text-sm font-semibold text-white">Como pagar</p>
+                                        <div class="space-y-3">
+                                            <div class="checkout-step">
+                                                <span class="checkout-step-index">1</span>
+                                                <p class="text-xs leading-relaxed text-slate-300">Escaneie o QR Code ou toque em copiar para usar o Pix copia e cola.</p>
+                                            </div>
+                                            <div class="checkout-step">
+                                                <span class="checkout-step-index">2</span>
+                                                <p class="text-xs leading-relaxed text-slate-300">Finalize o pagamento no aplicativo do seu banco ou carteira digital.</p>
+                                            </div>
+                                            <div class="checkout-step">
+                                                <span class="checkout-step-index">3</span>
+                                                <p class="text-xs leading-relaxed text-slate-300">Depois de pagar, atualize o status e aguarde a confirmacao da cobranca.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <pre id="payment-raw-response" class="hidden overflow-x-auto rounded-2xl border border-slate-700 bg-slate-950/80 p-3 text-[11px] text-slate-300"></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            </form>
+
+        </div>
+    </div>
+</section>
+
+<footer class="bg-deep border-t border-edge"><div class="max-w-6xl mx-auto px-4 sm:px-6 py-8"><div class="flex flex-col sm:flex-row items-center justify-between gap-4"><div class="flex items-center gap-2"><img src="https://i.ibb.co/wNFrWb68/Design-sem-nome-3.png" alt="AIMORA" class="w-5 h-5 opacity-50">
+                <span class="text-xs text-slate-600 font-mono">© 2026 AIMORA</span></div>
+
+            <div class="flex items-center gap-6 text-xs text-slate-600"><a href="#checkout" class="hover:text-slate-400 transition-colors">Planos</a>
+                <a href="#recursos" class="hover:text-slate-400 transition-colors">Recursos</a>
+                <a href="#faq" class="hover:text-slate-400 transition-colors">FAQ</a>
+                <a href="https://discord.gg/3pS273jKJ3" target="_blank" rel="noopener" class="inline-flex items-center gap-1 hover:text-[#5865F2] transition-colors"><svg class="text-slate-600 hover:text-[#5865F2] transition-colors" width="14" height="14" style="" viewBox="0 -28.5 256 256" version="1.1" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid"><g><path d="M216.856339,16.5966031 C200.285002,8.84328665 182.566144,3.2084988 164.041564,0 C161.766523,4.11318106 159.108624,9.64549908 157.276099,14.0464379 C137.583995,11.0849896 118.072967,11.0849896 98.7430163,14.0464379 C96.9108417,9.64549908 94.1925838,4.11318106 91.8971895,0 C73.3526068,3.2084988 55.6133949,8.86399117 39.0420583,16.6376612 C5.61752293,67.146514 -3.4433191,116.400813 1.08711069,164.955721 C23.2560196,181.510915 44.7403634,191.567697 65.8621325,198.148576 C71.0772151,190.971126 75.7283628,183.341335 79.7352139,175.300261 C72.104019,172.400575 64.7949724,168.822202 57.8887866,164.667963 C59.7209612,163.310589 61.5131304,161.891452 63.2445898,160.431257 C105.36741,180.133187 151.134928,180.133187 192.754523,160.431257 C194.506336,161.891452 196.298154,163.310589 198.110326,164.667963 C191.183787,168.842556 183.854737,172.420929 176.223542,175.320965 C180.230393,183.341335 184.861538,190.991831 190.096624,198.16893 C211.238746,191.588051 232.743023,181.531619 254.911949,164.955721 C260.227747,108.668201 245.831087,59.8662432 216.856339,16.5966031 Z M85.4738752,135.09489 C72.8290281,135.09489 62.4592217,123.290155 62.4592217,108.914901 C62.4592217,94.5396472 72.607595,82.7145587 85.4738752,82.7145587 C98.3405064,82.7145587 108.709962,94.5189427 108.488529,108.914901 C108.508531,123.290155 98.3405064,135.09489 85.4738752,135.09489 Z M170.525237,135.09489 C157.88039,135.09489 147.510584,123.290155 147.510584,108.914901 C147.510584,94.5396472 157.658606,82.7145587 170.525237,82.7145587 C183.391518,82.7145587 193.761324,94.5189427 193.539891,108.914901 C193.539891,123.290155 183.391518,135.09489 170.525237,135.09489 Z" fill="#5865F2" fill-rule="nonzero"></path></g></svg>
+                    <span>Discord</span></a></div>
+
+            </div></div></div></footer>
+
+<bl-script src="/assets/js/modules/product.js" inst="019ea3a80ebd70b48b46266daf5a55a5:1" style="display: none; !important"></bl-script></div>
+
+<div id="wasm-required" class="hidden fixed inset-0 z-[9999] bg-black flex items-center justify-center p-4"><div class="max-w-md w-full text-center"><h1 class="text-2xl font-bold text-white mb-3">WebAssembly Required</h1>
+        <p class="text-gray-400 mb-6">
+            Your browser has WebAssembly disabled. Enable it to continue.
+        </p>
+        <div class="bg-gray-900/50 rounded-xl p-5 text-left text-sm space-y-4"><div><p class="text-purple-400 font-medium mb-1">Chrome based browsers</p>
+                <p class="text-gray-400">Click the lock icon in address bar > Site settings > JavaScript > Allow JIT</p></div>
+            <div><p class="text-purple-400 font-medium mb-1">Firefox</p>
+                <p class="text-gray-400">Type <code class="bg-gray-800 px-1.5 py-0.5 rounded text-purple-300">about:config</code>
+                    > Search <code class="bg-gray-800 px-1.5 py-0.5 rounded text-purple-300">javascript.options.wasm</code> > Set
+                    to true</p></div></div></div></div>
+
+<script>
+    (function () {
+        const form = document.getElementById('checkout-form');
+        const buyButton = document.getElementById('buy-now-button');
+        const emailInput = document.getElementById('checkout-email');
+        const feedback = document.getElementById('payment-feedback');
+        const statusEl = document.getElementById('payment-status');
+        const paymentBadge = document.getElementById('payment-badge');
+        const pixWrapper = document.getElementById('pix-code-wrapper');
+        const pixTextarea = document.getElementById('pix-copy-code');
+        const pixQrImage = document.getElementById('pix-qr-image');
+        const copyButton = document.getElementById('copy-pix-button');
+        const refreshStatusButton = document.getElementById('refresh-status-button');
+        const rawResponse = document.getElementById('payment-raw-response');
+        const summaryAmount = document.getElementById('summary-amount');
+        const summaryPlan = document.getElementById('summary-plan');
+        const summaryPlatform = document.getElementById('summary-platform');
+        const summaryEmail = document.getElementById('summary-email');
+        const summaryTransaction = document.getElementById('summary-transaction');
+        const summaryExpiration = document.getElementById('summary-expiration');
+        const displayPrice = document.getElementById('display-price');
+        const displayPriceNote = document.getElementById('display-price-note');
+        const planOptions = Array.from(form.querySelectorAll('[data-plan-option]'));
+        const planPriceLabels = Array.from(form.querySelectorAll('[data-plan-price]'));
+        const originalButtonText = buyButton ? buyButton.innerHTML : '';
+        const showcaseVideoContainer = document.getElementById('showcase-video-container');
+        const showcaseVideoFrame = document.getElementById('showcase-video-frame');
+        let currentTransactionId = '';
+        let statusPollTimer = null;
+
+        const pricingTable = {
+            android: {
+                mensal: 4490,
+                anual: 9990
+            },
+            ios: {
+                semanal: 2490,
+                mensal: 5990,
+                anual: 19790
+            }
+        };
+
+        function formatAmount(amountInCents) {
+            return new Intl.NumberFormat('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            }).format((Number(amountInCents) || 0) / 100);
+        }
+
+        function getSelectedInput(name) {
+            return form.querySelector(`input[name="${name}"]:checked`);
+        }
+
+        function getSelectedPlanKey() {
+            return getSelectedInput('plano')?.value || 'mensal';
+        }
+
+        function getSelectedPlatformKey() {
+            return getSelectedInput('plataforma')?.value || 'android';
+        }
+
+        function getSelectedLabel(name) {
+            const input = getSelectedInput(name);
+            if (!input) {
+                return '-';
+            }
+
+            const strong = input.closest('label')?.querySelector('.font-semibold');
+            return strong ? strong.textContent.trim() : input.value;
+        }
+
+        function getCurrentAmount() {
+            const platform = getSelectedPlatformKey();
+            const plan = getSelectedPlanKey();
+            return pricingTable[platform]?.[plan] || pricingTable.android.mensal;
+        }
+
+        function updatePlanPriceLabels() {
+            const platform = getSelectedPlatformKey();
+            planPriceLabels.forEach(function (label) {
+                const planKey = label.getAttribute('data-plan-price');
+                const amount = pricingTable[platform]?.[planKey];
+                if (amount) {
+                    label.textContent = formatAmount(amount).replace(',00', '');
+                }
+            });
+        }
+
+        function syncPlanOptions() {
+            const platform = getSelectedPlatformKey();
+            const selectedPlan = getSelectedPlanKey();
+            const allowedPlans = platform === 'ios' ? ['semanal', 'mensal', 'anual'] : ['mensal', 'anual'];
+
+            planOptions.forEach(function (option) {
+                const planKey = option.getAttribute('data-plan-option');
+                const allowed = allowedPlans.includes(planKey);
+                option.style.display = allowed ? '' : 'none';
+            });
+
+            if (!allowedPlans.includes(selectedPlan)) {
+                const fallbackInput = form.querySelector(`input[name="plano"][value="${allowedPlans[0]}"]`);
+                if (fallbackInput) {
+                    fallbackInput.checked = true;
+                }
+            }
+        }
+
+        function updateDisplayedPrice() {
+            syncPlanOptions();
+            updatePlanPriceLabels();
+            const amount = getCurrentAmount();
+            const planLabel = getSelectedLabel('plano');
+            const platformLabel = getSelectedLabel('plataforma');
+
+            if (displayPrice) {
+                displayPrice.textContent = formatAmount(amount);
+            }
+
+            if (displayPriceNote) {
+                displayPriceNote.textContent = `Valor do ${planLabel} para ${platformLabel}.`;
+            }
+        }
+
+        function getReadableStatus(status) {
+            const normalized = String(status || '').toLowerCase();
+            const map = {
+                pending: 'Aguardando pagamento',
+                waiting_payment: 'Aguardando pagamento',
+                waiting: 'Aguardando pagamento',
+                processing: 'Processando',
+                paid: 'Pagamento aprovado',
+                approved: 'Pagamento aprovado',
+                success: 'Pagamento aprovado',
+                completed: 'Pagamento aprovado',
+                expired: 'Pix expirado',
+                canceled: 'Pagamento cancelado',
+                cancelled: 'Pagamento cancelado',
+                failed: 'Falha no pagamento'
+            };
+            return map[normalized] || (status ? String(status) : 'Aguardando pagamento');
+        }
+
+        function updatePaymentBadge(status) {
+            const normalized = String(status || '').toLowerCase();
+            paymentBadge.className = 'payment-badge';
+
+            if (['paid', 'approved', 'success', 'completed'].includes(normalized)) {
+                paymentBadge.classList.add('success');
+                paymentBadge.textContent = 'Pago';
+                return;
+            }
+
+            if (['expired', 'canceled', 'cancelled', 'failed'].includes(normalized)) {
+                paymentBadge.classList.add('error');
+                paymentBadge.textContent = 'Encerrado';
+                return;
+            }
+
+            paymentBadge.classList.add('pending');
+            paymentBadge.textContent = 'Aguardando';
+        }
+
+        function buildQrCodeUrl(pixCode) {
+            return `https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=0&data=${encodeURIComponent(pixCode)}`;
+        }
+
+        function renderExpiration(payload) {
+            const explicitExpiration =
+                payload.expiresAt ||
+                payload.expires_at ||
+                payload.expirationDate ||
+                payload.expiration_date;
+
+            if (explicitExpiration) {
+                const date = new Date(explicitExpiration);
+                if (!Number.isNaN(date.getTime())) {
+                    summaryExpiration.textContent = date.toLocaleString('pt-BR');
+                    return;
+                }
+            }
+
+            const fallback = new Date(Date.now() + 30 * 60 * 1000);
+            summaryExpiration.textContent = fallback.toLocaleTimeString('pt-BR', {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function setFeedback(message, tone) {
+            feedback.classList.remove('hidden');
+            statusEl.textContent = message;
+            statusEl.className = 'text-sm leading-relaxed';
+            if (tone === 'error') {
+                statusEl.classList.add('text-rose-300');
+            } else if (tone === 'success') {
+                statusEl.classList.add('text-emerald-300');
+            } else {
+                statusEl.classList.add('text-slate-200');
+            }
+        }
+
+        function resetFeedback() {
+            feedback.classList.add('hidden');
+            pixWrapper.classList.add('hidden');
+            rawResponse.classList.add('hidden');
+            pixQrImage.classList.add('hidden');
+            pixQrImage.removeAttribute('src');
+            pixTextarea.value = '';
+            rawResponse.textContent = '';
+            summaryEmail.textContent = '-';
+            summaryTransaction.textContent = '-';
+            currentTransactionId = '';
+            clearStatusPolling();
+        }
+
+        function findPixCode(payload) {
+            if (!payload || typeof payload !== 'object') {
+                return '';
+            }
+
+            const preferredKeys = [
+                'pixCode',
+                'pix_code',
+                'pixCopyPaste',
+                'pix_copy_paste',
+                'copyPaste',
+                'copiaecola',
+                'pixCopiaECola',
+                'emv',
+                'code',
+                'payload'
+            ];
+
+            for (const key of preferredKeys) {
+                if (typeof payload[key] === 'string' && payload[key].trim()) {
+                    return payload[key].trim();
+                }
+            }
+
+            for (const value of Object.values(payload)) {
+                if (typeof value === 'string' && value.startsWith('000201')) {
+                    return value.trim();
+                }
+                if (value && typeof value === 'object') {
+                    const nested = findPixCode(value);
+                    if (nested) {
+                        return nested;
+                    }
+                }
+            }
+
+            return '';
+        }
+
+        async function copyPixCode() {
+            if (!pixTextarea.value) {
+                return;
+            }
+            await navigator.clipboard.writeText(pixTextarea.value);
+            copyButton.textContent = 'Codigo copiado';
+            window.setTimeout(function () {
+                copyButton.textContent = 'Copiar codigo Pix';
+            }, 1800);
+        }
+
+        copyButton.addEventListener('click', function () {
+            copyPixCode().catch(function () {
+                setFeedback('Nao foi possivel copiar automaticamente. Copie manualmente o codigo Pix.', 'error');
+            });
+        });
+
+        function fillPaymentSummary(transactionId, amount, plan, platform, email, payload) {
+            summaryAmount.textContent = formatAmount(amount);
+            summaryPlan.textContent = plan;
+            summaryPlatform.textContent = platform;
+            summaryEmail.textContent = email || '-';
+            summaryTransaction.textContent = transactionId || '-';
+            renderExpiration(payload);
+        }
+
+        function clearStatusPolling() {
+            if (statusPollTimer) {
+                window.clearInterval(statusPollTimer);
+                statusPollTimer = null;
+            }
+        }
+
+        function applyShowcaseVideoRatio(width, height) {
+            if (!showcaseVideoContainer || !width || !height) {
+                return;
+            }
+            showcaseVideoContainer.style.aspectRatio = `${width} / ${height}`;
+        }
+
+        function setupShowcaseVideoRatio() {
+            if (!showcaseVideoContainer || !showcaseVideoFrame) {
+                return;
+            }
+
+            showcaseVideoContainer.style.aspectRatio = '16 / 9';
+
+            if (!window.Vimeo || !window.Vimeo.Player) {
+                return;
+            }
+
+            const showcasePlayer = new Vimeo.Player(showcaseVideoFrame);
+            showcasePlayer.ready().then(function () {
+                return Promise.all([showcasePlayer.getVideoWidth(), showcasePlayer.getVideoHeight()]);
+            }).then(function (dimensions) {
+                applyShowcaseVideoRatio(dimensions[0], dimensions[1]);
+            }).catch(function () {
+                showcaseVideoContainer.style.aspectRatio = '16 / 9';
+            });
+        }
+
+        async function refreshTransactionStatus(silent) {
+            if (!currentTransactionId) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/transaction-status?id=${encodeURIComponent(currentTransactionId)}`);
+                const payload = await response.json().catch(function () {
+                    return {};
+                });
+
+                if (!response.ok) {
+                    throw new Error(payload.error || 'Nao foi possivel consultar o status do pagamento.');
+                }
+
+                const status = payload.status || payload.situation || 'pending';
+                updatePaymentBadge(status);
+                if (!silent) {
+                    setFeedback(`Status atualizado: ${getReadableStatus(status)}.`, ['paid', 'approved', 'success', 'completed'].includes(String(status).toLowerCase()) ? 'success' : 'loading');
+                }
+
+                const pixCode = findPixCode(payload) || pixTextarea.value;
+                if (pixCode) {
+                    pixWrapper.classList.remove('hidden');
+                    pixTextarea.value = pixCode;
+                    pixQrImage.src = buildQrCodeUrl(pixCode);
+                    pixQrImage.classList.remove('hidden');
+                }
+
+                if (['paid', 'approved', 'success', 'completed', 'expired', 'canceled', 'cancelled', 'failed'].includes(String(status).toLowerCase())) {
+                    clearStatusPolling();
+                }
+            } catch (error) {
+                if (!silent) {
+                    setFeedback(error.message || 'Falha ao consultar o status da transacao.', 'error');
+                }
+            }
+        }
+
+        refreshStatusButton.addEventListener('click', function () {
+            refreshTransactionStatus(false);
+        });
+
+        function startStatusPolling() {
+            clearStatusPolling();
+            if (!currentTransactionId) {
+                return;
+            }
+            statusPollTimer = window.setInterval(function () {
+                refreshTransactionStatus(true);
+            }, 15000);
+        }
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const email = emailInput.value.trim();
+            const plan = getSelectedPlanKey();
+            const platform = getSelectedPlatformKey();
+            const checkoutUrl = new URL('checkout-premium.html', window.location.href);
+
+            if (!email) {
+                setFeedback('Digite o gmail antes de continuar.', 'error');
+                emailInput.focus();
+                return;
+            }
+
+            checkoutUrl.searchParams.set('product', 'HACK 8 BALL PRO');
+            checkoutUrl.searchParams.set('plan', plan);
+            checkoutUrl.searchParams.set('platform', platform);
+            checkoutUrl.searchParams.set('autostart', '1');
+            checkoutUrl.searchParams.set('email', email);
+
+            buyButton.disabled = true;
+            buyButton.classList.add('opacity-70', 'cursor-not-allowed');
+            buyButton.innerHTML = 'Redirecionando...';
+            window.location.href = checkoutUrl.toString();
+        });
+
+        Array.from(form.querySelectorAll('input[name="plano"], input[name="plataforma"]')).forEach(function (input) {
+            input.addEventListener('change', updateDisplayedPrice);
+        });
+
+        updateDisplayedPrice();
+        setupShowcaseVideoRatio();
+    })();
+</script>
+<script type="161b6f4aefa5302a850f2916-text/javascript">
+    try {
+        new WebAssembly.Module(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0]));
+    } catch (e) {
+        document.getElementById('wasm-required').classList.remove('hidden');
+        throw '';
+    }
+</script>
+<script src="js/blazor.web.mgww215af1.js" type="161b6f4aefa5302a850f2916-text/javascript"></script><foreignobject><script src="js/rocket-loader.min.js" data-cf-settings="161b6f4aefa5302a850f2916-|49" defer=""></script></foreignobject></body></html><!--Blazor-Web-Initializers:Ww0KICAiWmltby5XZWIuenZtYjUzajJxZC5saWIubW9kdWxlLmpzIiwNCiAgIl9jb250ZW50L0JsYXpvckpTQ29tcG9uZW50cy9CbGF6b3JKU0NvbXBvbmVudHMuYmNkcXhkZ21wcC5saWIubW9kdWxlLmpzIg0KXQ==--><!--Blazor-Server-Component-State:CfDJ8N6p5Cd9WL1HhME7+raORTBSghtnh0I/S7Bo4bLgM3Lyas8xqlOifMiVENyR9fYq1Z4A8n8PSdOU40wup7rNIR2uFdvImWVXoioFO83IJIg1sbuOvD/xAHWyboNsHR9UONv6TCbGkoin9ebdR/lyyKt8eVad+6GCJhTmK1Sjs0hqDg6+mbWewQahr0spxtGAsfOpyXefZp69TPjW1KwO2K+6eQ0TpbyGCbb2MllQjhTJ0Bkzy/2Ent69TOv1Y9ueQI3uAcci3YxiPpYIstbQOVeqzBCtm9fHrG5Wmh0coQibhhHiX/qj1SNP7TUog0EZuxKPQWv/bYeMIZpEEPS1ifoPxH4DoB3x7xH4qw9iKq/Mog2/Ts/yVOIOBY8gM2j//CIz0WDwd6xmdDGNXFnfgy8bbnDImCFJcL46Wo1+LPo7QadeWSeaDMAcxwVt3njJiN0muvovQ8ZYKYW4whJbpyBNMv4nV+WuN+5FAzgSPQiMjHCaMu7CMxgUshAKm6P/huyRVUOxXIoMv38N6cjUtI51AwDexIjOVeFlD+V4Xdh0VOWr2ZljgQowN2w6H8REusqGYVHRlotOnmHmW9ydjWRJt4UlBfefEK+TG1dlkOk56ZYjn5egVMb4s9M1fhlq1p/jYApW9JlBWFMuJJIhwv2hRJVzpaAZ/9qOz5a1ZBQ9ACJyM/m28rT0TnoktscRBMFm2mn9LppMKbjl+a2IlrrENSHdwGybBfHXQQkF/PVpl//oGHb3Bt8xvmvwInkH3s5ZJpTrW9hMmTi2SxwuJKyhVX+k3EiNEeE1v5te97dXUR6wCoTge+hzPM+PGdAlh6opwj9MsxJNpqMmocFgdSU28gBmjqoHesZbDK7IGnydprHJsynBPzufK5Cz/UDd2LR0C3xb3zyUDrZq0XvIYhtBt4YPbBRAzZmFFvQkJ7cU3b8nYhK/Jgs4DXheuTl/GNjv8a26Psd3xHDbCPR40+5tbc+bPQb0KGnmyeBWEgmH/YEWglyQqpy3KQSzZM9/9+pW7KSCUDlvM1d3wrazQq0Y+9dgz2n1qQr5aYivuMa6IQ6Q6l9AinqGNHzHwY9JFY6A4boUCM4WvHhQBsO10c2s0POMSSrAQ7aw0Xok+jmVP2SKuimkH9CrIWf2aPr0AA==--><!--Blazor-WebAssembly-Component-State:eyJLOVRlM0xEYlx1MDAyQjZ4ZkpDLzBSVDBCR0xRT3ZwWGlQNEtJU2dBa096RG5za0E9IjoiSWk0dlgyWnlZVzFsZDI5eWF5OXlaWE52ZFhKalpTMWpiMnhzWldOMGFXOXVMblpoZGpBekxtcHpJZz09IiwiTWljcm9zb2Z0LkFzcE5ldENvcmUuQ29tcG9uZW50cy5JbmZyYXN0cnVjdHVyZS5QZXJzaXN0ZW50U2VydmljZXNSZWdpc3RyeSI6Ilczc2lZWE56WlcxaWJIa2lPaUpOYVdOeWIzTnZablF1UVhOd1RtVjBRMjl5WlM1RGIyMXdiMjVsYm5SekxrVnVaSEJ2YVc1MGN5SXNJbVoxYkd4VWVYQmxUbUZ0WlNJNklrMXBZM0p2YzI5bWRDNUJjM0JPWlhSRGIzSmxMa052YlhCdmJtVnVkSE11VW1WemIzVnlZMlZEYjJ4c1pXTjBhVzl1VUhKdmRtbGtaWElpZlN4N0ltRnpjMlZ0WW14NUlqb2lUV2xqY205emIyWjBMa0Z6Y0U1bGRFTnZjbVV1UTI5dGNHOXVaVzUwY3k1WFpXSWlMQ0ptZFd4c1ZIbHdaVTVoYldVaU9pSk5hV055YjNOdlpuUXVRWE53VG1WMFEyOXlaUzVEYjIxd2IyNWxiblJ6TGtadmNtMXpMa0Z1ZEdsbWIzSm5aWEo1VTNSaGRHVlFjbTkyYVdSbGNpSjlYUT09IiwiS1N6dFQ4NGdBaVYwSU8vVUJSUnBPbThLNGpxRWZcdTAwMkIxSnp2Vk9DTUJsc2lVPSI6ImV5SjJZV3gxWlNJNklrTm1SRW80VGpad05VTmtPVmRNTVVob1RVVTNMWEpoVDFKVVFreGhjMHhpVjBwaGJtdGhNbGR3ZVZOZldrbHFOM1k0Vm5CSlNHaFFNVEZZUmpGU1RqTkxOMnRaWkdGNkxXMUJObUkwWkVnelVXc3RTMGxFZEZKS1NXSlRNV05oTFhsMmFuQkZPWFY0VjFaM1NsQlVWa3AxVUhGaVozbE1kbUZxTWxWRGRXcGlSWFJsV21sR2NWZElUMHN0VnpkTVl6Tm5UVU0yUnpVMlIzbzRJaXdpWm05eWJVWnBaV3hrVG1GdFpTSTZJbDlmVW1WeGRXVnpkRlpsY21sbWFXTmhkR2x2YmxSdmEyVnVJbjA9In0=-->

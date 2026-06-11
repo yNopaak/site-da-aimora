@@ -1,0 +1,9 @@
+{
+  "name": "saveweb2zip-com-zimobr-com",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Checkout com integracao segura Promisse PIX",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
